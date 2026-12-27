@@ -19,12 +19,12 @@ each block you want to activate.
 | :--- | :--- | :--- |
 | `broadcast` | `enabled`, `messages` | Announces the new player's arrival in global chat. Supports `&` color codes and `<player>`. |
 | `tell` | `enabled`, `messages` | Sends a private welcome message to the new player. Supports `&` color codes and `<player>`. |
-| `play-sound` | `enabled`, `sound` | Plays a sound for the player (e.g. `LEVEL_UP`), resolved via [`CoreSoundCompat`](../../corelibbukkit/compatibilidad/) for legacy and modern compatibility. |
+| `play-sound` | `enabled`, `sound` | Plays a sound for the player (e.g. `LEVEL_UP`), resolved via [`CoreSoundCompat`](../../corelibbukkit/compatibility/) for legacy and modern compatibility. |
 | `smoke-effect` | `enabled` | Spawns a visual smoke effect at the player's location. |
 | `firework` | `enabled` | Launches fireworks when the player joins (via `CoreFirework`). |
 | `kit` | `enabled`, `items` | Gives a starter kit of items to the new player. |
 | `written-books` | `enabled`, `give-item`, `title`, `name`, `pages` | Gives and/or opens a welcome written book. Supports multiline pages with `\|-` and `&` color codes. |
-| `potion-effects` | `enabled`, `effects` | Applies starter potion effects using `EFFECT:LEVEL:SECONDS` (e.g. `SPEED:1:15`), resolved via [`CorePotionCompat`](../../corelibbukkit/compatibilidad/). |
+| `potion-effects` | `enabled`, `effects` | Applies starter potion effects using `EFFECT:LEVEL:SECONDS` (e.g. `SPEED:1:15`), resolved via [`CorePotionCompat`](../../corelibbukkit/compatibility/). |
 | `commands` | `enabled`, `commands` | Runs console commands automatically for the new player. Supports `<player>` (e.g. `lp user <player> parent addtemp vip 1d`). |
 
 ## Key Details & Compatibility Notes
@@ -42,7 +42,7 @@ The default `kit.items` list uses legacy names such as `wood_sword`, `wood_picka
 | `wood_spade` | `WOODEN_SHOVEL` |
 | `wood_axe` | `WOODEN_AXE` |
 
-[`CoreMaterial.matchMaterial(...)`](../../corelibbukkit/compatibilidad/) automatically helps
+[`CoreMaterial.matchMaterial(...)`](../../corelibbukkit/compatibility/) automatically helps
 resolve legacy aliases, though using the modern material names is recommended on 1.13+ and
 **Paper 26.4**.
 :::
@@ -58,7 +58,7 @@ resolve legacy aliases, though using the modern material names is recommended on
 
 Each entry in `effects` follows the **`EFFECT:LEVEL:SECONDS`** format (for example,
 `SPEED:1:15` applies Speed I for 15 seconds). Effect names are resolved via
-[`CorePotionCompat`](../../corelibbukkit/compatibilidad/), which supports both modern
+[`CorePotionCompat`](../../corelibbukkit/compatibility/), which supports both modern
 `Registry.EFFECT` keys (1.21.3+) and legacy aliases.
 
 :::tip[Using `commands` for temporary ranks]

@@ -54,7 +54,7 @@ la entrada `admin`, elimínalo para que quede como `{PLAYER_NAME}` tal como se m
 :::note[Vault y plugin de permisos]
 Para que `{PREFIX}`, `{SUFFIX}` y los formatos por grupo funcionen correctamente, se
 recomienda tener **Vault** junto con un plugin de permisos compatible (como **LuckPerms**).
-SuperLobbyDeluxe se conecta a Vault automáticamente mediante [`CoreVault`](../../corelibbukkit/vault/).
+SuperLobbyDeluxe se conecta a Vault automáticamente mediante [`CoreVault`](../../corelibbukkit/utilities-and-bridges/).
 :::
 
 | Permiso | Descripción |

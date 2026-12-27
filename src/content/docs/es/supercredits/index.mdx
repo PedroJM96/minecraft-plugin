@@ -1,0 +1,63 @@
+---
+title: SuperCredits
+description: Descripción general, características, compatibilidad e integraciones del plugin de moneda virtual SuperCredits.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**SuperCredits** (`v2.4.0`, autor **PedroJM96**) es un plugin de moneda virtual de
+créditos rápido y fiable para servidores **Spigot / Paper `1.8.8 – 26.4`** en **Java 8+**.
+Está pensado para lobbies y redes con alto tráfico gracias a su acceso asíncrono a base de
+datos, operaciones atómicas de saldo, tiendas GUI configurables y MysteryBoxes
+interactivas.
+
+## Compatibilidad
+
+| Aspecto | Soporte |
+| :--- | :--- |
+| **Servidores** | Spigot / Paper **`1.8.8 – 1.21.x / 26.4`** (`api-version: 1.13`) |
+| **Bytecode** | Java **8** (compilado con `--release 8` en JDK 9+) |
+| **Runtimes** | Java **8**, **17** y **21** |
+| **Librería base** | `CoreLibBukkit 2.1.4` (empaquetada dentro del `.jar`) |
+| **Plugins opcionales (`softdepend`)** | `Vault`, `PlaceholderAPI`, `PlayerPoints`, `ViaVersion` |
+
+## Características clave
+
+- **Base de datos segura y asíncrona:** soporte completo de **MySQL** (HikariCP) y **SQLite** (modo WAL + conexión sincronizada) con consultas parametrizadas `PreparedStatement` vía `CoreLibBukkit 2.1.4` e índices automáticos `UNIQUE(uuid)`, `INDEX(name)` e `INDEX(value)`.
+- **Caché en memoria por UUID:** `ConcurrentHashMap<UUID, Integer>` thread-safe junto con actualizaciones SQL atómicas (`SET value = value + ?` / `WHERE value >= ?`), sin bloquear el hilo principal del servidor.
+- **Ranking con caché TTL:** `/credits top` y los placeholders de top utilizan una **caché TTL de 45 segundos** para proteger la base de datos frente a consultas repetitivas en scoreboards o hologramas.
+- **Tiendas GUI configurables:** crea tiendas personalizadas en `shops.yml` con restricciones por mundo, permisos, sonidos, brillo de encantamiento, cabezas personalizadas y soporte opcional de versión de cliente con ViaVersion.
+- **MysteryBoxes interactivas:** cofres configurables en `mysterybox.yml` con animaciones `DEFAULT` y `LAVA`, partículas multiversión, cabezas con API `PlayerProfile` (y fallback legacy) y fuegos artificiales.
+- **Sistema de pagos seguro:** transferencias atómicas `/credits pay` que descuentan primero al emisor antes de abonar al receptor, evitando doble gasto y autopagos.
+
+## Integraciones opcionales
+
+| Plugin | Versión API | Función |
+| :--- | :--- | :--- |
+| **Vault** | — | Registra opcionalmente SuperCredits como proveedor `Economy` (`vault: true`) y conecta permisos/chat de forma segura. |
+| **PlayerPoints** | — | Permite ejecutar comandos de recompensa `points:` en tiendas y MysteryBoxes. |
+| **PlaceholderAPI** | `2.11.6` | Ofrece placeholders de saldo y ranking en caché para jugadores en línea y desconectados. |
+| **ViaVersion** | `5.1.1` | Permite comprobar la versión del cliente por ítem (`version-check`) en `shops.yml`. |
+
+## Instalación y compilación
+
+1. Descarga o compila `SuperCredits-2.4.0-shaded.jar`.
+2. Cópialo en la carpeta `plugins/` del servidor y reinicia (evita `/reload`).
+3. Edita los archivos generados en `plugins/SuperCredits/` y recarga con `/supercredits reload`.
+
+Para compilar desde el código fuente (requiere **JDK 8+**, **Maven 3.8+** y `CoreLibBukkit 2.1.4` instalado en `~/.m2`):
+
+```bash
+mvn clean package
+```
+
+El archivo final se genera en `loader/target/SuperCredits-2.4.0-shaded.jar`.
+
+## Explora la documentación
+
+<CardGrid>
+	<LinkCard title="Configuración (config.yml)" description="Almacenamiento SQLite/MySQL, nombres de moneda, comandos e integración con Vault." href="/minecraft-plugin/es/supercredits/configuration/" />
+	<LinkCard title="Comandos y Permisos" description="Comandos de jugador y administrador junto con todos los nodos de permiso." href="/minecraft-plugin/es/supercredits/commands/" />
+	<LinkCard title="Placeholders" description="Placeholders de PlaceholderAPI 2.11.6 de saldo y ranking con caché TTL." href="/minecraft-plugin/es/supercredits/placeholders/" />
+	<LinkCard title="Tiendas y MysteryBoxes" description="Referencia completa de shops.yml y mysterybox.yml." href="/minecraft-plugin/es/supercredits/shops-and-mysterybox/" />
+</CardGrid>

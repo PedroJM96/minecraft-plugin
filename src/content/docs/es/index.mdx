@@ -1,6 +1,6 @@
 ---
 title: Minecraft Plugins Docs
-description: Documentación centralizada de SuperLobbyDeluxe y CoreLibBukkit.
+description: Documentación centralizada de SuperLobbyDeluxe, SuperCredits y CoreLibBukkit.
 template: splash
 hero:
   tagline: Guías, configuración y referencia de API para mis plugins de Minecraft.
@@ -9,10 +9,14 @@ hero:
       link: /minecraft-plugin/es/superlobbydeluxe/introduccion/
       icon: right-arrow
       variant: primary
-    - text: CoreLibBukkit
-      link: /minecraft-plugin/es/corelibbukkit/inicio-rapido/
+    - text: SuperCredits
+      link: /minecraft-plugin/es/supercredits/
       icon: right-arrow
       variant: secondary
+    - text: CoreLibBukkit
+      link: /minecraft-plugin/es/corelibbukkit/
+      icon: right-arrow
+      variant: minimal
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
@@ -24,9 +28,13 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 		Plugin de lobby todo-en-uno compatible desde **1.8** hasta **26.4**, sin
 		necesidad de ProtocolLib en versiones modernas.
 	</Card>
+	<Card title="SuperCredits" icon="star">
+		Plugin de moneda virtual de créditos para **1.8.8 – 26.4** con MySQL/SQLite asíncrono,
+		ranking con caché TTL, tiendas GUI, MysteryBoxes e integración con Vault/PlaceholderAPI.
+	</Card>
 	<Card title="CoreLibBukkit" icon="puzzle">
-		Librería base con utilidades de compatibilidad multiversión, scoreboards,
-		bloqueo de tab-complete e integración con Vault.
+		Librería compartida **2.1.4** con SQL asíncrono, partículas/cabezas multiversión,
+		caché TTL, bloqueo de tab-complete, scoreboards y bridges aislados de Vault/PlayerPoints.
 	</Card>
 </CardGrid>
 
@@ -35,6 +43,8 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
 	<LinkCard title="Instalar SuperLobbyDeluxe" href="/minecraft-plugin/es/superlobbydeluxe/instalacion/" />
 	<LinkCard title="Comandos y permisos" href="/minecraft-plugin/es/superlobbydeluxe/comandos-permisos/" />
-	<LinkCard title="Inicio rápido con CoreLibBukkit" href="/minecraft-plugin/es/corelibbukkit/inicio-rapido/" />
-	<LinkCard title="Utilidades de compatibilidad" href="/minecraft-plugin/es/corelibbukkit/compatibilidad/" />
+	<LinkCard title="Introducción a SuperCredits" href="/minecraft-plugin/es/supercredits/" />
+	<LinkCard title="Placeholders de SuperCredits" href="/minecraft-plugin/es/supercredits/placeholders/" />
+	<LinkCard title="Introducción a CoreLibBukkit" href="/minecraft-plugin/es/corelibbukkit/" />
+	<LinkCard title="Compatibilidad Multi-Versión" href="/minecraft-plugin/es/corelibbukkit/compatibility/" />
 </CardGrid>

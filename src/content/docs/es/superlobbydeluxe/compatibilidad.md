@@ -10,7 +10,7 @@ description: Versiones soportadas y comportamiento según la versión del servid
 | **Runtimes** | Java **8**, **17** y **21** |
 | **ProtocolLib** | **No requerido** en ninguna versión |
 
-SuperLobbyDeluxe usa [CoreLibBukkit](../../corelibbukkit/inicio-rapido/) para adaptarse
+SuperLobbyDeluxe usa [CoreLibBukkit](../../corelibbukkit/) para adaptarse
 automáticamente a la versión del servidor:
 
 | Función | 1.8 – 1.12.2 | 1.13 – 26.4 |

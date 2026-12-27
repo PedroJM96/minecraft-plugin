@@ -32,7 +32,7 @@ following keys:
 :::caution[`SIGN` on Minecraft 1.14+ / Paper 26.4]
 In Minecraft **1.14+** and **Paper 26.4**, the valid material name for `SIGN` is
 `OAK_SIGN` (or any other wood variant such as `SPRUCE_SIGN`, `BIRCH_SIGN`, etc.).
-[`CoreMaterial.matchMaterial(...)`](../../corelibbukkit/compatibilidad/) automatically
+[`CoreMaterial.matchMaterial(...)`](../../corelibbukkit/compatibility/) automatically
 applies legacy aliases when a name is missing, but using `OAK_SIGN` directly is
 recommended on modern servers.
 :::

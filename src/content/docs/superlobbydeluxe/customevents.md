@@ -23,7 +23,7 @@ Each top-level key defines a group block with the following properties:
 | `join-message` | `string` | Chat message sent when the player joins. Supports `&` color codes, `<player>`, and the special value `none` to suppress it (as in `silent`). |
 | `quit-message` | `string` | Chat message sent when the player leaves. Also supports `&`, `<player>`, and `none`. |
 | `join-firework` | `string` | Launches fireworks on join using the `type/color, amount` format (e.g. `random, 5`). Powered by `CoreFirework`. |
-| `join-sound` | `string` | Sound played on join on modern servers (**1.13 – 26.4**, e.g. `ENTITY_GENERIC_EXPLODE`), resolved via [`CoreSoundCompat`](../../corelibbukkit/compatibilidad/). |
+| `join-sound` | `string` | Sound played on join on modern servers (**1.13 – 26.4**, e.g. `ENTITY_GENERIC_EXPLODE`), resolved via [`CoreSoundCompat`](../../corelibbukkit/compatibility/). |
 | `join-sound-old` | `string` | Equivalent sound name for legacy servers (**<1.13**, e.g. `EXPLODE`). |
 | `join-sound-global` | `boolean` | If `true`, all online players hear the join sound; if `false` (or omitted), only the joining player hears it. |
 

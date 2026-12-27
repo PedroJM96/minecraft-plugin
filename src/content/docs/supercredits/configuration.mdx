@@ -1,0 +1,94 @@
+---
+title: Configuration (config.yml)
+description: Complete reference for SuperCredits config.yml, database storage, currency settings, and Vault integration.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+The main configuration file `plugins/SuperCredits/config.yml` is generated on first
+startup. After editing it, apply your changes with `/supercredits reload`.
+
+## General & Currency Settings
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `debug` | `false` | Enables developer debug messages. Do not modify in production. |
+| `messages` | `EN` | Plugin message language (`EN` or `ES`). |
+| `update-check` | `true` | Checks for new plugin updates on startup. |
+| `prefix` | `'&9&lSuperCredits &8>> &7'` | Prefix shown in plugin messages (supports `&` color codes). |
+| `command` | `credits` | Main player command name (without leading `/`). |
+| `aliases` | `['creditos', 'yourcreditname']` | Alternative aliases for the main player command. |
+| `credits-name` | `'&9Credits'` | Formatted display name for the currency. |
+| `credits-name-plural` | `'Credits'` | Plural currency label used in messages. |
+| `credits-name-singular` | `'Credit'` | Singular currency label used in messages. |
+| `vault` | `false` | When `true`, registers SuperCredits as the server's **Vault** `Economy` provider. |
+| `default-balance` | `1` | Starting credits balance assigned to new players. |
+
+## Database Storage (`data-storage`)
+
+SuperCredits supports both **SQLite** (default, single-server) and **MySQL** (recommended
+for multi-server networks):
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `data-storage.type` | `"SQLite"` | Storage backend: `"SQLite"` or `"MySQL"`. |
+| `data-storage.host` | `localhost` | MySQL server hostname or IP address. |
+| `data-storage.port` | `3306` | MySQL server port. |
+| `data-storage.database` | `minecraft` | Database name for MySQL. |
+| `data-storage.username` | `root` | MySQL username. |
+| `data-storage.password` | `'1234'` | MySQL password. |
+
+:::tip[Async, Parameterized Storage (`CoreLibBukkit 2.1.4`)]
+Database access runs asynchronously via `PreparedStatement` queries from
+**CoreLibBukkit `2.1.4`**, using **HikariCP** pooling for **MySQL** and **WAL mode** with
+a synchronized connection for **SQLite**. Automatic `UNIQUE(uuid)`, `INDEX(name)`, and
+`INDEX(value)` indexes are created on startup.
+:::
+
+:::note[Payments, Cache & Reloading]
+- Player payments (`/credits pay`) execute atomically—debiting the sender before crediting
+  the receiver—and block self-payments and double-spending.
+- Balances are cached per UUID in a thread-safe `ConcurrentHashMap<UUID, Integer>`.
+- Leaderboard queries (`/credits top` and top placeholders) use a **45-second TTL cache**.
+- Run `/supercredits reload` to reload `config.yml`, messages, `shops.yml`, and `mysterybox.yml`.
+:::
+
+:::caution[Cross-Version Sounds & Materials]
+Sound names in `shops.yml` (such as `settings-open-sound`) are resolved via
+`CoreSoundCompat` for compatibility across legacy (`1.8–1.12.2`) and modern
+`Registry.SOUNDS` (`1.21.3–26.4`). Materials are resolved via `CoreMaterial.matchMaterial(...)`—use
+modern material names on **1.13+ / Paper 26.4** whenever possible.
+:::
+
+## Complete `config.yml` Example
+
+```yaml
+debug: false
+messages: EN
+update-check: true
+prefix: '&9&lSuperCredits &8>> &7'
+command: credits
+aliases:
+- creditos
+- yourcreditname
+credits-name: '&9Credits'
+credits-name-plural: 'Credits'
+credits-name-singular: 'Credit'
+vault: false
+default-balance: 1
+
+data-storage:
+  type: "SQLite"
+  host: localhost
+  port: 3306
+  database: minecraft
+  username: root
+  password: '1234'
+```
+
+## Other Configuration Files
+
+<CardGrid>
+	<LinkCard title="Shops & MysteryBoxes" description="Configure GUI shops (shops.yml) and interactive MysteryBoxes (mysterybox.yml)." href="/minecraft-plugin/supercredits/shops-and-mysterybox/" />
+	<LinkCard title="Placeholders" description="Use PlaceholderAPI 2.11.6 balance and cached leaderboard placeholders." href="/minecraft-plugin/supercredits/placeholders/" />
+</CardGrid>

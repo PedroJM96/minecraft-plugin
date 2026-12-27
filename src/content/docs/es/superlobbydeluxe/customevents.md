@@ -23,7 +23,7 @@ Cada clave de primer nivel define un bloque de grupo con las siguientes propieda
 | `join-message` | `texto` | Mensaje enviado al chat cuando el jugador entra. Admite códigos `&`, el placeholder `<player>` y el valor especial `none` para ocultarlo (como en el grupo `silent`). |
 | `quit-message` | `texto` | Mensaje enviado al chat cuando el jugador sale. También admite `&`, `<player>` y `none`. |
 | `join-firework` | `texto` | Lanza fuegos artificiales al entrar usando el formato `tipo/color, cantidad` (p. ej. `random, 5`). Gestionado por `CoreFirework`. |
-| `join-sound` | `texto` | Sonido reproducido al entrar en versiones modernas (**1.13 – 26.4**, p. ej. `ENTITY_GENERIC_EXPLODE`), resuelto vía [`CoreSoundCompat`](../../corelibbukkit/compatibilidad/). |
+| `join-sound` | `texto` | Sonido reproducido al entrar en versiones modernas (**1.13 – 26.4**, p. ej. `ENTITY_GENERIC_EXPLODE`), resuelto vía [`CoreSoundCompat`](../../corelibbukkit/compatibility/). |
 | `join-sound-old` | `texto` | Sonido equivalente para servidores legacy (**<1.13**, p. ej. `EXPLODE`). |
 | `join-sound-global` | `boolean` | Si es `true`, el sonido lo escuchan todos los jugadores del servidor; si es `false` (o se omite), solo quien entra. |
 

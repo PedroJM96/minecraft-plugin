@@ -10,7 +10,7 @@ description: Supported server versions and behavior across Minecraft releases.
 | **Runtimes** | Java **8**, **17**, and **21** |
 | **ProtocolLib** | **Not required** on any version |
 
-SuperLobbyDeluxe uses [CoreLibBukkit](../../corelibbukkit/inicio-rapido/) to adapt
+SuperLobbyDeluxe uses [CoreLibBukkit](../../corelibbukkit/) to adapt
 automatically to the server version:
 
 | Feature | 1.8 – 1.12.2 | 1.13 – 26.4 |

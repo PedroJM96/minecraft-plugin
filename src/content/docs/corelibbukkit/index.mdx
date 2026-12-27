@@ -1,0 +1,42 @@
+---
+title: CoreLibBukkit 2.1.4
+description: Shared multi-version utility library for Spigot and Paper 1.8.8–26.4 plugins.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**CoreLibBukkit `2.1.4`** (`com.pedrojm96:CoreLibBukkit:2.1.4`) is the shared utility
+library powering **SuperLobbyDeluxe**, **SuperCredits**, and other plugins by **PedroJM96**
+across **Spigot / Paper `1.8.8 – 26.4`**.
+
+| Aspect | Support |
+| :--- | :--- |
+| **Maven Artifact** | `com.pedrojm96:CoreLibBukkit:2.1.4` |
+| **Bytecode Target** | Java **8** (`<release>8</release>`, `major version: 52`) |
+| **JVM Runtimes** | Java **8**, **17**, and **21** |
+| **Servers** | Spigot / Paper **`1.8.8 – 26.4`** |
+| **External Dependencies** | **No ProtocolLib** · **No `xyz.xenondevs:particle`** |
+
+## What Problem Does It Solve?
+
+Developing Bukkit/Spigot/Paper plugins that run cleanly on both **1.8.8** and **26.4**
+usually requires fragile NMS/OBC reflection, **ProtocolLib**, or abandoned third-party
+libraries such as `xyz.xenondevs:particle`.
+
+CoreLibBukkit `2.1.4` provides a single, lightweight API that handles version differences
+internally while keeping optional dependencies strictly isolated:
+
+- **No fragile NMS/OBC or abandoned particle libraries:** `CoreParticleCompat`, `CoreSkullCompat`, `CoreSoundCompat`, `CorePotionCompat`, `CoreFirework`, `CoreMaterial`, and `CoreEventCompat` cover `1.8.8–26.4+`.
+- **Safe class isolation for `1.8.8` and optional plugins:** version-specific and third-party APIs live in dedicated bridges (`ModernParticleBridge`, `OffHandBridge`, `CoreVaultBridge`, `CorePlayerPointsBridge`) so plugins never throw `NoClassDefFoundError` when running on legacy servers or when optional plugins are missing.
+- **Zero main-thread blocking:** parameterized `PreparedStatement` SQL helpers (`CoreSQL`, `CoreMySQL`, `CoreSQLite`, `CoreWHERE`), synchronized SQLite connections, and `CoreAsyncTtlCache<T>` keep heavy I/O off the server tick thread.
+
+## Documentation Sections
+
+<CardGrid>
+	<LinkCard title="Installation & Maven" description="Add CoreLibBukkit 2.1.4 to pom.xml, shade filters, and multi-module jarinjar setups." href="/minecraft-plugin/corelibbukkit/installation/" />
+	<LinkCard title="Database & Safe SQL" description="PreparedStatement queries, CoreWHERE, idempotent indexes, and SQLite concurrency." href="/minecraft-plugin/corelibbukkit/sql/" />
+	<LinkCard title="Multi-Version Compatibility" description="CoreParticleCompat, CoreSkullCompat, CoreSoundCompat, CoreEventCompat, CoreMenu, and more." href="/minecraft-plugin/corelibbukkit/compatibility/" />
+	<LinkCard title="Utilities, Cache & Bridges" description="CoreAsyncTtlCache, CoreNumberFormat, CoreTabComplete, runSync, CoreVault, and CorePlayerPoints." href="/minecraft-plugin/corelibbukkit/utilities-and-bridges/" />
+	<LinkCard title="Tab-Complete" description="Unified command tab-complete filtering with CoreTabBlocker and CoreLegacyTabBlocker." href="/minecraft-plugin/corelibbukkit/tab-complete/" />
+	<LinkCard title="Scoreboard (CoreBoard)" description="YAML-free animated sidebar scoreboards with HEX colors and Criteria.DUMMY." href="/minecraft-plugin/corelibbukkit/scoreboard/" />
+</CardGrid>

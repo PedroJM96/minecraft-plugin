@@ -19,12 +19,12 @@ Las nueve secciones de `firstjoin.yml` incluyen `enabled: false` de fábrica. Ca
 | :--- | :--- | :--- |
 | `broadcast` | `enabled`, `messages` | Anuncia en el chat global la llegada del nuevo jugador. Soporta códigos `&` y `<player>`. |
 | `tell` | `enabled`, `messages` | Envía un mensaje privado de bienvenida al jugador. Soporta códigos `&` y `<player>`. |
-| `play-sound` | `enabled`, `sound` | Reproduce un sonido al jugador (p. ej. `LEVEL_UP`), resuelto por [`CoreSoundCompat`](../../corelibbukkit/compatibilidad/) para compatibilidad legacy y moderna. |
+| `play-sound` | `enabled`, `sound` | Reproduce un sonido al jugador (p. ej. `LEVEL_UP`), resuelto por [`CoreSoundCompat`](../../corelibbukkit/compatibility/) para compatibilidad legacy y moderna. |
 | `smoke-effect` | `enabled` | Genera un efecto visual de humo en la posición del jugador. |
 | `firework` | `enabled` | Lanza fuegos artificiales al entrar (vía `CoreFirework`). |
 | `kit` | `enabled`, `items` | Entrega un conjunto de ítems iniciales al nuevo jugador. |
 | `written-books` | `enabled`, `give-item`, `title`, `name`, `pages` | Entrega y/o abre un libro escrito de bienvenida. Admite páginas multilínea con `\|-` y códigos `&`. |
-| `potion-effects` | `enabled`, `effects` | Aplica efectos de poción iniciales con el formato `EFECTO:NIVEL:SEGUNDOS` (p. ej. `SPEED:1:15`), resuelto con [`CorePotionCompat`](../../corelibbukkit/compatibilidad/). |
+| `potion-effects` | `enabled`, `effects` | Aplica efectos de poción iniciales con el formato `EFECTO:NIVEL:SEGUNDOS` (p. ej. `SPEED:1:15`), resuelto con [`CorePotionCompat`](../../corelibbukkit/compatibility/). |
 | `commands` | `enabled`, `commands` | Ejecuta comandos de consola automáticamente para el nuevo jugador. Soporta `<player>` (p. ej. `lp user <player> parent addtemp vip 1d`). |
 
 ## Detalles y notas de compatibilidad
@@ -42,7 +42,7 @@ La lista `kit.items` del ejemplo usa nombres legacy como `wood_sword`, `wood_pic
 | `wood_spade` | `WOODEN_SHOVEL` |
 | `wood_axe` | `WOODEN_AXE` |
 
-[`CoreMaterial.matchMaterial(...)`](../../corelibbukkit/compatibilidad/) ayuda a resolver
+[`CoreMaterial.matchMaterial(...)`](../../corelibbukkit/compatibility/) ayuda a resolver
 alias legacy automáticamente, aunque en 1.13+ y **Paper 26.4** se recomienda usar los
 nombres modernos directamente.
 :::
@@ -58,7 +58,7 @@ nombres modernos directamente.
 
 Cada entrada de `effects` sigue el formato **`EFECTO:NIVEL:SEGUNDOS`** (por ejemplo,
 `SPEED:1:15` aplica Velocidad I durante 15 segundos). Los nombres se resuelven con
-[`CorePotionCompat`](../../corelibbukkit/compatibilidad/), compatible tanto con claves de
+[`CorePotionCompat`](../../corelibbukkit/compatibility/), compatible tanto con claves de
 `Registry.EFFECT` (1.21.3+) como con alias legacy.
 
 :::tip[Comandos para rangos temporales]

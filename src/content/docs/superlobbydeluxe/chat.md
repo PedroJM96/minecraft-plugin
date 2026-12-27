@@ -53,7 +53,7 @@ If your generated `chat.yml` contains a stray `%` right after `{PLAYER_NAME}%` i
 :::note[Vault & Permissions Plugin]
 For `{PREFIX}`, `{SUFFIX}`, and per-group formats to work properly, install **Vault**
 alongside a compatible permissions plugin (such as **LuckPerms**). SuperLobbyDeluxe connects
-to Vault automatically through [`CoreVault`](../../corelibbukkit/vault/).
+to Vault automatically through [`CoreVault`](../../corelibbukkit/utilities-and-bridges/).
 :::
 
 | Permission | Description |

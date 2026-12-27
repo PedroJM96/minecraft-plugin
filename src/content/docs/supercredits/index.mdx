@@ -1,0 +1,62 @@
+---
+title: SuperCredits
+description: Overview, features, compatibility, and integrations for the SuperCredits virtual currency plugin.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**SuperCredits** (`v2.4.0`, author **PedroJM96**) is a fast, reliable virtual credits
+currency plugin for **Spigot / Paper `1.8.8 – 26.4`** servers on **Java 8+**. It is
+designed for high-traffic lobbies and networks with asynchronous database access, atomic
+balance operations, configurable GUI shops, and interactive MysteryBoxes.
+
+## Compatibility
+
+| Aspect | Support |
+| :--- | :--- |
+| **Servers** | Spigot / Paper **`1.8.8 – 1.21.x / 26.4`** (`api-version: 1.13`) |
+| **Bytecode** | Java **8** (built with `--release 8` on JDK 9+) |
+| **Runtimes** | Java **8**, **17**, and **21** |
+| **Core Library** | `CoreLibBukkit 2.1.4` (shaded inside the `.jar`) |
+| **Optional Plugins (`softdepend`)** | `Vault`, `PlaceholderAPI`, `PlayerPoints`, `ViaVersion` |
+
+## Key Features
+
+- **Safe, Async Database Storage:** Full **MySQL** (HikariCP) and **SQLite** (WAL mode + synchronized connection) support backed by parameterized `PreparedStatement` queries (`CoreLibBukkit 2.1.4`) with automatic `UNIQUE(uuid)`, `INDEX(name)`, and `INDEX(value)` indexes.
+- **Per-UUID In-Memory Cache:** Thread-safe `ConcurrentHashMap<UUID, Integer>` cache combined with atomic SQL balance updates (`SET value = value + ?` / `WHERE value >= ?`) so there is no database blocking on the main server thread.
+- **TTL-Cached Leaderboard:** `/credits top` and leaderboard placeholders use a **45-second TTL cache** to protect the database from spam on scoreboards or holograms.
+- **Configurable GUI Shops:** Build custom reward shops in `shops.yml` with per-world checks, permissions, sounds, glowing items, custom skulls, and optional ViaVersion client-version rules.
+- **Interactive MysteryBoxes:** Chest-based MysteryBoxes in `mysterybox.yml` featuring `DEFAULT` and `LAVA` animations, cross-version particles, `PlayerProfile` skull skins (with legacy fallback), and fireworks.
+- **Secure Player Payments:** Atomic `/credits pay` transfers that debit the sender before crediting the receiver, preventing double-spending and self-payments.
+
+## Optional Integrations
+
+| Plugin | Version API | Purpose |
+| :--- | :--- | :--- |
+| **Vault** | — | Optionally registers SuperCredits as your server's `Economy` provider (`vault: true`) and hooks permissions/chat safely. |
+| **PlayerPoints** | — | Enables `points:` reward commands inside shops and MysteryBoxes. |
+| **PlaceholderAPI** | `2.11.6` | Provides player balance and cached leaderboard placeholders for online and offline players. |
+| **ViaVersion** | `5.1.1` | Enables optional per-item client version checks (`version-check`) inside `shops.yml`. |
+
+## Installation & Build
+
+1. Download or compile `SuperCredits-2.4.0-shaded.jar`.
+2. Copy it into your server's `plugins/` folder and restart (avoid `/reload`).
+3. Edit the generated files inside `plugins/SuperCredits/` and apply changes with `/supercredits reload`.
+
+To build from source (requires **JDK 8+**, **Maven 3.8+**, and `CoreLibBukkit 2.1.4` installed in `~/.m2`):
+
+```bash
+mvn clean package
+```
+
+The distributable jar is generated at `loader/target/SuperCredits-2.4.0-shaded.jar`.
+
+## Explore the Documentation
+
+<CardGrid>
+	<LinkCard title="Configuration (config.yml)" description="Database storage (SQLite/MySQL), currency names, commands, and Vault settings." href="/minecraft-plugin/supercredits/configuration/" />
+	<LinkCard title="Commands & Permissions" description="Player and admin commands plus all permission nodes and defaults." href="/minecraft-plugin/supercredits/commands/" />
+	<LinkCard title="Placeholders" description="PlaceholderAPI 2.11.6 balance and TTL-cached top leaderboard placeholders." href="/minecraft-plugin/supercredits/placeholders/" />
+	<LinkCard title="Shops & MysteryBoxes" description="Full reference for shops.yml GUI shops and mysterybox.yml crates." href="/minecraft-plugin/supercredits/shops-and-mysterybox/" />
+</CardGrid>

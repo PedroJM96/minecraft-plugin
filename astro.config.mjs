@@ -10,7 +10,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Minecraft Plugins Docs',
-			description: 'Official documentation for SuperLobbyDeluxe and CoreLibBukkit.',
+			description: 'Official documentation for SuperLobbyDeluxe, SuperCredits, and CoreLibBukkit.',
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'English', lang: 'en' },
@@ -40,14 +40,27 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'SuperCredits',
+					translations: { es: 'SuperCredits' },
+					items: [
+						{ label: 'Overview', translations: { es: 'Introducción' }, slug: 'supercredits' },
+						{ label: 'Configuration (config.yml)', translations: { es: 'Configuración (config.yml)' }, slug: 'supercredits/configuration' },
+						{ label: 'Commands & Permissions', translations: { es: 'Comandos y Permisos' }, slug: 'supercredits/commands' },
+						{ label: 'Placeholders', translations: { es: 'Placeholders' }, slug: 'supercredits/placeholders' },
+						{ label: 'Shops & MysteryBoxes', translations: { es: 'Tiendas y MysteryBoxes' }, slug: 'supercredits/shops-and-mysterybox' },
+					],
+				},
+				{
 					label: 'CoreLibBukkit',
 					translations: { es: 'CoreLibBukkit' },
 					items: [
-						{ label: 'Quick Start', translations: { es: 'Inicio rápido' }, slug: 'corelibbukkit/inicio-rapido' },
-						{ label: 'Compatibility Utilities', translations: { es: 'Utilidades de compatibilidad' }, slug: 'corelibbukkit/compatibilidad' },
+						{ label: 'Overview', translations: { es: 'Introducción' }, slug: 'corelibbukkit' },
+						{ label: 'Installation & Maven', translations: { es: 'Instalación y Maven' }, slug: 'corelibbukkit/installation' },
+						{ label: 'Database & Safe SQL', translations: { es: 'Base de Datos y SQL Seguro' }, slug: 'corelibbukkit/sql' },
+						{ label: 'Multi-Version Compatibility', translations: { es: 'Compatibilidad Multi-Versión' }, slug: 'corelibbukkit/compatibility' },
+						{ label: 'Utilities, Cache & Bridges', translations: { es: 'Utilidades, Caché y Bridges' }, slug: 'corelibbukkit/utilities-and-bridges' },
 						{ label: 'Tab-Complete', translations: { es: 'Tab-Complete' }, slug: 'corelibbukkit/tab-complete' },
 						{ label: 'Scoreboard (CoreBoard)', translations: { es: 'Scoreboard (CoreBoard)' }, slug: 'corelibbukkit/scoreboard' },
-						{ label: 'Vault (CoreVault)', translations: { es: 'Vault (CoreVault)' }, slug: 'corelibbukkit/vault' },
 					],
 				},
 			],

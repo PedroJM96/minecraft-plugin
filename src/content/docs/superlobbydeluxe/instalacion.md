@@ -7,7 +7,7 @@ description: How to install or build SuperLobbyDeluxe.
 
 - **Spigot or Paper 1.8 – 26.4** server.
 - Java **8**, **17**, or **21** (depending on your server version).
-- **No ProtocolLib** or mandatory external plugins required: [`CoreLibBukkit`](../../corelibbukkit/inicio-rapido/)
+- **No ProtocolLib** or mandatory external plugins required: [`CoreLibBukkit`](../../corelibbukkit/)
   and bStats are **shaded** inside the `.jar`.
 
 ### Optional Dependencies (`softdepend`)
