@@ -23,44 +23,57 @@ archivos por defecto** (sin la cabecera ASCII).
 
 ## `config.yml`
 
-### General
+Archivo principal de configuración en `plugins/SuperLobby/config.yml`.
+
+### Opciones generales y al entrar
+
+| Clave | Valor por defecto | Descripción |
+| :--- | :--- | :--- |
+| `debug` | `false` | Activa mensajes de depuración para desarrolladores. |
+| `newconfig` | `true` | Marca interna del formato de configuración actual. |
+| `update-check` | `true` | Comprueba si hay nuevas versiones disponibles al iniciar o entrar. |
+| `prefix` | `'&6SuperLobby &e>> &7'` | Prefijo usado en los mensajes del plugin. |
+| `messages` | `EN` | Idioma de los mensajes (`EN`, `ES`, `NL`, `RU`, `ZH`). |
+| `join-clear-inventory` | `true` | Limpia el inventario del jugador al entrar al servidor. |
+| `join-clear-inventory-bypass` | `false` | Si es `true`, los jugadores con `join.bypass.clearinventory` conservan su inventario. |
+| `join-clear-chat` | `true` | Limpia el chat del jugador al entrar al servidor. |
+| `join-clear-chat-bypass` | `false` | Si es `true`, los jugadores con `join.bypass.clearchat` no ven el chat limpio. |
+| `join-spawn` | `true` | Teletransporta al jugador al spawn al conectarse. |
+| `command-spawn` | `true` | Habilita y registra el comando `/spawn`. |
+| `info-commands` | `true` | Activa los comandos informativos definidos en `infocommands.yml`. |
+| `custom-events` | `true` | Activa los eventos personalizados de entrada/salida definidos en `customevents.yml`. |
+| `disable-achievements` | `true` | Oculta los logros/avances en el servidor (compatible con **Paper 26.4** mediante reflexión en `GameRule` vía `CoreUtils.setGameRule`). |
+| `menu` | `true` | Activa los menús GUI definidos en `menus.yml`. |
 
 ```yaml
 debug: false
 newconfig: true
-#Check for updates.
 update-check: true
-#The prefix that the plugin will show in the messages.
 prefix: '&6SuperLobby &e>> &7'
-#The language of the plugin messages.
 messages: EN
-#To clean the inventory to enter the server.
 join-clear-inventory: true
 join-clear-inventory-bypass: false
-#To clean the chat when entering the server.
 join-clear-chat: true
 join-clear-chat-bypass: false
-#To teleport the player to the spawn when entering the server.
 join-spawn: true
-#To transport the player to spawn when they place the command /spawn
 command-spawn: true
-#To activate custom information commands.
 info-commands: true
-#To activate custom events.
 custom-events: true
-#Hide the player's achievements.
 disable-achievements: true
-#To activate the menus.
 menu: true
 ```
 
-### Protecciones del mundo
+### Protecciones por mundo
 
-Todas las protecciones comparten la misma estructura. Con `use-spawn-radius: true` la
-protección se aplica dentro del radio de los spawns en lugar de en todo el mundo.
+Todas las protecciones comparten exactamente la misma estructura de tres claves:
+
+| Subclave | Tipo | Descripción |
+| :--- | :--- | :--- |
+| `enable` | `boolean` | Activa o desactiva la protección. |
+| `use-spawn-radius` | `boolean` | Si es `true`, la protección solo aplica dentro del radio configurado en `spawn.yml`; si es `false`, aplica en todo el mundo. |
+| `world` | `lista` | Lista de mundos donde está activa la protección (por defecto `lobby` y `auth`). |
 
 ```yaml
-#To deactivate the blocks break.
 disable-block-break:
   enable: true
   use-spawn-radius: false
@@ -69,19 +82,60 @@ disable-block-break:
   - 'auth'
 ```
 
-Claves disponibles con esa estructura:
-`disable-daylight-sensor-interaction`, `disable-dropper-interaction`, `disable-hopper-interaction`,
-`disable-fence-gate-interaction`, `disable-trapdoor-interaction`, `disable-button-interaction`,
-`disable-dispenser-interaction`, `disable-noteblock-interaction`, `disable-armorstands-interaction`,
-`disable-door-interaction`, `disable-rain`, `disable-block-break`, `disable-block-place`,
-`disable-block-burn`, `disable-drop-item`, `disable-item-move`, `disable-item-damage`,
-`disable-pick-up-items`, `disable-entity-explode`, `disable-damage`, `disable-hunger`,
-`disable-death-message`, `disable-creature-spawn`, `clear-drops-on-death`, `frame-protect` y `farm-protect`.
+:::note[Bypass de protecciones]
+Los jugadores con `OP` o con el permiso `superlobby.staff` (en modo creativo) pueden omitir las protecciones del lobby.
+:::
 
-### Ítems, vacío, hora y jump-pads
+#### Interacciones
+
+| Clave | Por defecto (`enable`) | Qué bloquea o protege |
+| :--- | :--- | :--- |
+| `disable-daylight-sensor-interaction` | `true` | Interacción con sensores de luz solar. |
+| `disable-dropper-interaction` | `true` | Interacción con soltadores (*droppers*). |
+| `disable-hopper-interaction` | `true` | Interacción con tolvas (*hoppers*). |
+| `disable-fence-gate-interaction` | `true` | Apertura/cierre de puertas de valla. |
+| `disable-trapdoor-interaction` | `true` | Apertura/cierre de trampillas. |
+| `disable-button-interaction` | `true` | Pulsación de botones. |
+| `disable-dispenser-interaction` | `true` | Interacción con dispensadores. |
+| `disable-noteblock-interaction` | `true` | Interacción con bloques musicales. |
+| `disable-armorstands-interaction` | `true` | Interacción con soportes de armadura (*Armor Stands*). |
+| `disable-door-interaction` | `true` | Apertura/cierre de puertas. |
+| `frame-protect` | `true` | Protección de marcos de ítems (*Item Frames*). |
+| `farm-protect` | `true` | Protección de cultivos frente a pisoteo. |
+
+#### Mundo, bloques e inventario
+
+| Clave | Por defecto (`enable`) | Qué bloquea o protege |
+| :--- | :--- | :--- |
+| `disable-rain` | `true` | Evita la lluvia en los mundos listados. |
+| `disable-block-break` | `true` | Impide romper bloques. |
+| `disable-block-place` | `true` | Impide colocar bloques. |
+| `disable-block-burn` | `true` | Impide que los bloques se quemen por fuego. |
+| `disable-drop-item` | `true` | Impide soltar ítems del inventario. |
+| `disable-item-move` | `true` | Impide mover ítems dentro del inventario. |
+| `disable-item-damage` | `true` | Evita el desgaste de durabilidad de los ítems. |
+| `disable-pick-up-items` | `true` | Impide recoger ítems del suelo. |
+| `disable-entity-explode` | `true` | Desactiva explosiones de entidades (TNT, creepers, etc.). |
+| `disable-damage` | `true` | Desactiva todo tipo de daño a jugadores. |
+| `disable-hunger` | `true` | Evita que baje la barra de hambre. |
+| `disable-death-message` | `true` | Oculta los mensajes de muerte en el chat. |
+| `disable-creature-spawn` | `true` | Impide la aparición natural de monstruos y animales. |
+| `clear-drops-on-death` | `true` | Limpia los ítems soltados al morir un jugador. |
+
+### Lobby Items, Void TP y Ciclo de Día/Noche
+
+| Sección | Claves principales | Descripción |
+| :--- | :--- | :--- |
+| `lobby-items` | `enable`, `join-server`, `respawn`, `join-world`, `use-spawn-radius`, `world` | Entrega los ítems de `items.yml` al entrar, reaparecer o cambiar de mundo (`world: [lobby]`). |
+| `void-tp` | `enable`, `level`, `world` | Teletransporta al jugador al spawn cuando su coordenada `Y` cae por debajo de `level` (`0`). |
+| `always-day` | `enable`, `world` | Mantiene el mundo siempre de día (`enable: true`). |
+| `always-night` | `enable`, `world` | Mantiene el mundo siempre de noche (`enable: false`). |
+
+:::caution[Ciclo de día y noche]
+No actives `always-day` y `always-night` a la vez en el mismo mundo (`world`), ya que ambos ajustan la hora del mundo en conflicto.
+:::
 
 ```yaml
-#To give and activate the custom items when entering the server.
 lobby-items:
   enable: true
   join-server: true
@@ -91,26 +145,41 @@ lobby-items:
   world:
   - 'lobby'
 
-#To prevent players from falling into the void.
 void-tp:
   enable: true
   level: 0
   world:
   - 'lobby'
   - 'auth'
-#So that the world is always day.
+
 always-day:
   enable: true
   world:
   - 'lobby'
   - 'auth'
-#So that the world is always night.
+
 always-night:
   enable: false
   world:
   - 'lobby'
   - 'auth'
-#To have the launch pad.
+```
+
+### Jump Pads (`jump-pads`)
+
+Impulsa a los jugadores al pisar una placa de presión configurada.
+
+| Clave | Valor por defecto | Descripción |
+| :--- | :--- | :--- |
+| `enable` | `true` | Activa los trampolines. |
+| `plate-block` | `'LIGHT_WEIGHTED_PRESSURE_PLATE'` | Material de la placa en **1.13 – 26.4**. |
+| `plate-block-old` | `'GOLD_PLATE'` | Material de la placa en **1.8 – 1.12.2**. |
+| `sound` | `'BLOCK_PISTON_EXTEND'` | Sonido al activarse en **1.9 – 26.4**. |
+| `sound-old` | `'PISTON_EXTEND'` | Sonido al activarse en **1.8**. |
+| `use-spawn-radius` | `false` | Limita el efecto al radio del spawn si es `true`. |
+| `world` | `['lobby', 'auth']` | Mundos donde funcionan los *jump-pads*. |
+
+```yaml
 jump-pads:
   enable: true
   plate-block: 'LIGHT_WEIGHTED_PRESSURE_PLATE'
@@ -123,11 +192,19 @@ jump-pads:
   - 'auth'
 ```
 
-### Mensajes de entrada (BossBar, Tab, Títulos, MOTD, ActionBar)
+### Mensajes y efectos de bienvenida
+
+Se envían al jugador cuando entra al servidor:
+
+| Sección | Claves | Valores válidos / notas |
+| :--- | :--- | :--- |
+| `join-boss-bar` | `enable`, `message`, `color`, `style`, `seconds` | Colores: `BLUE`, `GREEN`, `PINK`, `PURPLE`, `RED`, `WHITE`, `YELLOW`. Estilos: `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12`, `NOTCHED_20`, `PROGRESS`. |
+| `join-tab` | `enable`, `update`, `header`, `footer` | `update` en ticks (`1000`); usa `0` para desactivar la actualización periódica. |
+| `join-titles` | `enable`, `fade-in`, `stay`, `fade-out`, `title`, `sub-title` | Tiempos en ticks (`20`, `50`, `10`). Soporta `<player>`. |
+| `join-motd` | `enable`, `message` | Lista de líneas enviadas al chat al entrar. Soporta `<player>`. |
+| `join-action-bar` | `enable`, `seconds`, `message` | Mensaje sobre la barra de experiencia durante `seconds` segundos. |
 
 ```yaml
-#Colors: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
-#Styles: NOTCHED_10, NOTCHED_12, NOTCHED_20, NOTCHED_6, PROGRESS
 join-boss-bar:
   enable: true
   message: '&3Welcome to mundopixels!'
@@ -135,7 +212,6 @@ join-boss-bar:
   style: NOTCHED_20
   seconds: 10
 
-#update = 0 to disable update interval.
 join-tab:
   enable: true
   update: 1000
@@ -177,10 +253,17 @@ join-action-bar:
   message: '&6Welcome to mundopixels!'
 ```
 
-### Lista negra de comandos y tab-complete
+### Seguridad y Tab-Complete
+
+#### `commands-blacklist`
+
+Bloquea la ejecución de los comandos listados (como `/pl`, `/plugins`, `/ver`, `/about`, `/?`) salvo para `OP` o jugadores con el permiso `bypass` (`superlobby.admin`).
+
+:::caution[Comillas en YAML para `/?`]
+En YAML, el signo `?` tiene significado especial (clave compleja). Mantén el comando entre comillas simples como `/'?'` para evitar errores de parseo al recargar.
+:::
 
 ```yaml
-#To deactivate commands.
 commands-blacklist:
   enable: true
   bypass: superlobby.admin
@@ -217,8 +300,19 @@ commands-blacklist:
   - /multiverse-core:mv
   - /we
   - /worldedit
+```
 
-#To disable tab complete
+#### `disable-tab-complete`
+
+Funciona en **modo lista blanca** (`whitelist`): cuando `enable: true`, los jugadores solo reciben sugerencias de autocompletado para los comandos incluidos en `whitelist`. Los `OP` y quienes posean el permiso `bypass` (`superlobby.staff`) ven todas las sugerencias.
+
+:::tip[Sin ProtocolLib en ninguna versión]
+El filtrado está implementado mediante [`CoreTabBlocker`](../../corelibbukkit/tab-complete/):
+- **1.13 – 26.4:** usa la API nativa (`PlayerCommandSendEvent`, `TabCompleteEvent` y `Player#updateCommands()`).
+- **1.8 – 1.12.2:** delega en `CoreLegacyTabBlocker` (interceptor Netty integrado en `ChannelDuplexHandler`), **sin requerir ProtocolLib**.
+:::
+
+```yaml
 disable-tab-complete:
   enable: false
   bypass: superlobby.staff
@@ -232,12 +326,6 @@ disable-tab-complete:
   - /tpa
   - /tpaccept
 ```
-
-:::tip
-`disable-tab-complete` funciona en **modo lista blanca**: solo se sugieren los comandos de
-`whitelist`. Los OP y quienes tengan el permiso de `bypass` ven todos los comandos.
-No requiere ProtocolLib.
-:::
 
 ## `items.yml`
 
