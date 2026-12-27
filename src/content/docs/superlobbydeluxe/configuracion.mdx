@@ -1,30 +1,14 @@
 ---
-title: Configuration
-description: Reference for SuperLobbyDeluxe YAML files and their default values.
+title: Configuration (config.yml)
+description: Complete reference for SuperLobbyDeluxe's main config.yml file.
 ---
 
-All configuration files are generated in `plugins/SuperLobby/` on first startup. After editing
-them, apply your changes with `/superlobby reload`.
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-| File | Purpose |
-| :--- | :--- |
-| `config.yml` | General settings, language, protections, `void-tp`, `jump-pads`, tab, titles, BossBar, ActionBar, MOTD, command blacklist, and tab-complete. |
-| `spawn.yml` | Spawn locations, assigned permissions, and protection radii (managed via `/sl setspawn…` commands). |
-| `items.yml` | Lobby items. |
-| `menus.yml` | GUI menus. |
-| `board.yml` | Animated scoreboard. |
-| `chat.yml` | Per-group chat formatting (Vault). |
-| `announcer.yml` | Automatic announcers. |
-| `firstjoin.yml` | First-join actions. |
-| `infocommands.yml` | Custom info commands. |
-| `customevents.yml` | Permission-based join/quit events. |
-| `messages_*.yml` | Plugin translations (`EN`, `ES`, `NL`, `RU`, `ZH`). |
+The main configuration file `plugins/SuperLobby/config.yml` is generated on first startup.
+After editing it, apply your changes with `/superlobby reload`.
 
-## `config.yml`
-
-Main configuration file at `plugins/SuperLobby/config.yml`.
-
-### General & Join Options
+## General & Join Options
 
 | Key | Default | Description |
 | :--- | :--- | :--- |
@@ -62,7 +46,7 @@ disable-achievements: true
 menu: true
 ```
 
-### World Protections
+## World Protections
 
 All protections share the exact same three-key structure:
 
@@ -85,7 +69,7 @@ disable-block-break:
 Players with `OP` or the `superlobby.staff` permission (in creative mode) bypass lobby protections.
 :::
 
-#### Interactions
+### Interactions
 
 | Key | Default (`enable`) | What it blocks or protects |
 | :--- | :--- | :--- |
@@ -102,7 +86,7 @@ Players with `OP` or the `superlobby.staff` permission (in creative mode) bypass
 | `frame-protect` | `true` | Protects Item Frames. |
 | `farm-protect` | `true` | Protects farmland from trampling. |
 
-#### World, Blocks & Inventory
+### World, Blocks & Inventory
 
 | Key | Default (`enable`) | What it blocks or protects |
 | :--- | :--- | :--- |
@@ -121,7 +105,7 @@ Players with `OP` or the `superlobby.staff` permission (in creative mode) bypass
 | `disable-creature-spawn` | `true` | Prevents natural monster and animal spawning. |
 | `clear-drops-on-death` | `true` | Clears dropped items on player death. |
 
-### Lobby Items, Void TP & Day/Night Cycle
+## Lobby Items, Void TP & Day/Night Cycle
 
 | Section | Main Keys | Description |
 | :--- | :--- | :--- |
@@ -164,7 +148,7 @@ always-night:
   - 'auth'
 ```
 
-### Jump Pads (`jump-pads`)
+## Jump Pads (`jump-pads`)
 
 Launches players when stepping on the configured pressure plate.
 
@@ -191,7 +175,7 @@ jump-pads:
   - 'auth'
 ```
 
-### Welcome Messages & Effects
+## Welcome Messages & Effects
 
 Sent to the player upon joining the server:
 
@@ -252,9 +236,9 @@ join-action-bar:
   message: '&6Welcome to mundopixels!'
 ```
 
-### Security & Tab-Complete
+## Security & Tab-Complete
 
-#### `commands-blacklist`
+### `commands-blacklist`
 
 Blocks execution of the listed commands (such as `/pl`, `/plugins`, `/ver`, `/about`, `/?`) except for `OP` or players with the `bypass` permission (`superlobby.admin`).
 
@@ -301,7 +285,7 @@ commands-blacklist:
   - /worldedit
 ```
 
-#### `disable-tab-complete`
+### `disable-tab-complete`
 
 Works in **whitelist mode** (`whitelist`): when `enable: true`, players only receive tab-completion suggestions for the commands listed in `whitelist`. `OP`s and players with the `bypass` permission (`superlobby.staff`) see all suggestions.
 
@@ -326,315 +310,17 @@ disable-tab-complete:
   - /tpaccept
 ```
 
-## `items.yml`
+## Other Configuration Files
 
-Nodes: `name`, `material` / `material-old`, `slot`, `skull`, `commands`, `delay` (-1 to
-disable), `lore`, `permission`, `enchant-glow`, `version-check` (requires ViaVersion),
-`version-list`, and `no-version-message`.
+Each remaining YAML file in `plugins/SuperLobby/` has its own dedicated reference page:
 
-```yaml
-#List of item.
-menu:
-  name: '&8<3>  &6Menu &8<3>  &7(Right button)'
-  material: SIGN
-  slot: 1
-  commands:
-  - 'player: menu'
-  delay: 5
-  permission: superlobby.items.menu
-game:
-  name: '&8<3>  &6Game Modes &8<3>  &7(Right button)'
-  material: MILK_BUCKET
-  slot: 2
-  commands:
-  - 'player: game'
-  delay: 5
-  permission: superlobby.items.game
-profile:
-  name: '&8<3>  &6Profile &a<player> &8<3>  &7(Right button)'
-  material: 'PLAYER_HEAD'
-  material-old: 'SKULL_ITEM:3'
-  slot: 3
-  skull: <player>
-  commands:
-  - 'player: profile'
-  delay: 5
-  permission: 'superlobby.items.profile'
-```
-
-## `menus.yml`
-
-See the full reference on the [GUI Menus (menus.yml)](../menus/) page.
-
-## `board.yml`
-
-`settings-update-title` and `update` are measured in **ticks**. Up to 15 lines are supported.
-
-```yaml
-#To activate the Scoreboard.
-settings-enable: true
-#Time in tick to update the title.
-settings-update-title: 3
-#World where the board works.
-settings-world:
-- world
-- lobby
-- hub
-#Title of the scoreboard, you can create an animation with the lists, place a single element to remove animation.
-settings-title:
-- '&7< &6&lSuperLobby &7>'
-- '&7> &6&lSuperLobby &7<'
-- '&7> &6&lperLob &7<'
-- '&7> &6&lrL &7<'
-- '&7> &7<'
-# ... (21 frames total in default file)
-
-board:
-  line1:
-    content:
-    - ' '
-    update: 1000
-  line2:
-    content:
-    - '&a&lName: &7<player>'
-    - '&a&lNick: &7%essentials_nickname%'
-    update: 120
-  line3:
-    content:
-    - '                    '
-    update: 1000
-  line4:
-    content:
-    - '&a&lRank: &7User '
-    update: 1000
-  line5:
-    content:
-    - ' '
-    update: 1000
-  line6:
-    content:
-    - '&a&lCoins: &70 '
-    update: 1000
-  line7:
-    content:
-    - ' '
-    update: 1000
-  line8:
-    content:
-    - '&7Buy you rank in y&7_'
-    - '&7uy you rank in yo&8_'
-    - '&7y you rank in you&7_'
-    # ... (20-frame animation)
-    update: 10
-```
-
-## `chat.yml`
-
-Variables: `{PLAYER_NAME}`, `{DISPLAY_NAME}`, `{WORLD}`, `{PREFIX}`, `{SUFFIX}`, `{MESSAGE}`.
-Format is selected based on the player's primary group in Vault.
-
-```yaml
-chat-format:
-  enable: true
-  format:
-    default: '{PREFIX} &r{PLAYER_NAME} &e&l> &7{MESSAGE}'
-    vip: '{PREFIX} &r{PLAYER_NAME} &e&l> &5{MESSAGE}'
-    admin: '{PREFIX} &r{PLAYER_NAME}% &e&l> &c{MESSAGE}'
-```
-
-## `announcer.yml`
-
-Intervals (`interval`) are measured in **ticks**.
-
-```yaml
-message:
-  enable: true
-  interval: 400
-  list:
-    message1:
-    - '&6&l&m>-----------------------------------------<'
-    - '&e&l>&e&l> &6Add more awesome features to your server with the plugin:'
-    - '&e&l>&e&l> &6https://www.spigotmc.org/resources/deluxeplayeroptions.33033/'
-    - '&6&l&m>-----------------------------------------<'
-    message2:
-    - '&6&l&m>-----------------------------------------<'
-    - '&e&l>&e&l> &6You can try all the features of this plugin on the mc.mundopixels.net server.'
-    - '&6&l&m>-----------------------------------------<'
-
-titles:
-  enable: true
-  interval: 500
-  list:
-    titles1:
-      fadein: 20
-      stay: 50
-      fadeout: 10
-      title: '&6&lMUNDO&f&lPIXELS &fNETWORK!'
-      subtitle: '&6The best server.'
-    titles2:
-      fadein: 20
-      stay: 50
-      fadeout: 10
-      title: '&bOfficial server.'
-      subtitle: '&bmc.mundopixels.net'
-
-#Colors: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
-#Styles: NOTCHED_10, NOTCHED_12, NOTCHED_20, NOTCHED_6, PROGRESS
-bossbar:
-  enable: true
-  interval: 200
-  list:
-    bossbar1:
-      color: RED
-      style: NOTCHED_20
-      seconds: 10
-      message: '&bmc.mundopixels.net'
-    bossbar2:
-      color: PURPLE
-      style: NOTCHED_20
-      seconds: 10
-      message: '&6&lMUNDO&f&lPIXELS &fNETWORK!'
-
-actionbar:
-  enable: true
-  interval: 300
-  list:
-    actionbar1:
-      stay: 50
-      message: '&bmc.mundopixels.net'
-    actionbar2:
-      stay: 50
-      message: '&6&lMUNDO&f&lPIXELS &fNETWORK!'
-```
-
-## `firstjoin.yml`
-
-All actions are disabled by default.
-
-```yaml
-broadcast:
-  enabled: false
-  messages:
-  - '&dI welcome &a<player> &dto our server!'
-tell:
-  enabled: false
-  messages:
-  - '&dWelcome to our server, &a<player>&d!'
-play-sound:
-  enabled: false
-  sound: LEVEL_UP
-smoke-effect:
-  enabled: false
-firework:
-  enabled: false
-kit:
-  enabled: false
-  items:
-  - wood_sword
-  - wood_pickaxe
-  - wood_spade
-  - wood_axe
-  - crafting_table
-  - cooked_beef
-  - chest
-  - golden_shovel
-  - stick
-  - leather_helmet
-  - leather_chestplate
-  - leather_leggings
-  - leather_boots
-written-books:
-  enabled: false
-  give-item: true
-  title: "&d&lMUNDOPIXELS"
-  name: "&aClick to open"
-  pages:
-  - "&5Welcome to &6MUNDOPIXELS.\n\n&3Use the command &a/help!\n\n\n\n&8&oAtt: &c&8&oMundoPixel STAFF"
-potion-effects:
-  enabled: false
-  effects:
-  - "SPEED:1:15"
-commands:
-  enabled: false
-  commands:
-  - "lp user <player> parent addtemp vip 1d"
-```
-
-## `infocommands.yml`
-
-Nodes: `command`, `permission`, and `info` (lines displayed). Requires `info-commands: true`.
-
-```yaml
-#List of information commands.
-Info:
-  command: info
-  permission: superlobby.info
-  info:
-  - '&a&m------------------&r &6&lMUNDO&f&lPIXELS &a&m-------------------'
-  - '&a- &7For information with an interactive menu type &b/menu'
-  - '&a- &7To play a mode typing &b/server'
-  - '&a- &7To get free rewards type &b/rewards'
-  - '&a- &7To see a list of basic commands type &b/help'
-  - '&a- &7To get Youtubers information, type &b/youtubers'
-  - '&a- &7For information on the rules, type &b/rules'
-  - '&a- &7For information about our community type &b/socialpages'
-  - '&a&m---------------------------------------------------'
-rules:
-  command: rules
-  permission: superlobby.rules
-  info:
-  - '&a&m------------------&r &6&lMUNDO&f&lPIXELS &a&m-------------------'
-  - '&a- &7your server rules'
-  - '&a&m---------------------------------------------------'
-# Also includes: youtubers, socialpages, rewards, and help.
-```
-
-## `customevents.yml`
-
-Nodes: `permission`, `join-message` / `quit-message` (`none` to suppress),
-`join-firework` (`random` or a type, plus count), `join-sound` / `join-sound-old`,
-`join-gamemode`, `join-comands`, and `join-sound-global`.
-
-:::caution
-Order matters: **higher groups in the file take priority**. Requires `custom-events: true`.
-:::
-
-```yaml
-#List of groups for events.
-owner:
-  permission: superlobby.owner
-  join-message: '&eThe owner &a<player> &ejoined the server!'
-  quit-message: '&eThe owner &c<player> &eleave the server!'
-  join-firework: random, 5
-  join-sound: ENTITY_GENERIC_EXPLODE
-  join-sound-old: EXPLODE
-silent:
-  permission: superlobby.staff
-  join-message: none
-  quit-message: none
-god:
-  permission: superlobby.god
-  join-message: '&b#GOD &a<player> &ejoined the server!'
-  quit-message: '&b#GOD &c<player> &eleave the server!'
-  join-firework: random, 5
-  join-sound-global: true
-  join-sound: ENTITY_GENERIC_EXPLODE
-  join-sound-old: EXPLODE
-vip++:
-  permission: superlobby.vip++
-  join-message: '&b#VIP++ &a<player> &ejoined the server!'
-  quit-message: '&b#VIP++ &c<player> &eleave the server!'
-  join-firework: random, 5
-  join-sound: ENTITY_GENERIC_EXPLODE
-  join-sound-global: true
-  join-sound-old: EXPLODE
-vip:
-  permission: superlobby.vip
-  join-message: '&b#VIP &a<player> &ejoined the server!'
-  quit-message: '&b#VIP &c<player> &eleave the server!'
-  join-firework: random, 5
-default:
-  permission: superlobby.default
-  join-message: '&a<player> &ejoined the server!'
-  quit-message: '&c<player> &eleave the server!'
-```
+<CardGrid>
+	<LinkCard title="menus.yml" description="Interactive GUI menus, items, skulls, prices, and click actions." href="/minecraft-plugin/superlobbydeluxe/menus/" />
+	<LinkCard title="announcer.yml" description="Automatic chat, title, BossBar, and ActionBar announcements." href="/minecraft-plugin/superlobbydeluxe/announcer/" />
+	<LinkCard title="board.yml" description="Animated sidebar scoreboard powered by CoreBoard." href="/minecraft-plugin/superlobbydeluxe/board/" />
+	<LinkCard title="chat.yml" description="Per-group chat formatting and Vault placeholders." href="/minecraft-plugin/superlobbydeluxe/chat/" />
+	<LinkCard title="customevents.yml" description="Permission-based join and quit messages, sounds, and fireworks." href="/minecraft-plugin/superlobbydeluxe/customevents/" />
+	<LinkCard title="firstjoin.yml" description="First-time join welcome actions, kits, books, effects, and commands." href="/minecraft-plugin/superlobbydeluxe/firstjoin/" />
+	<LinkCard title="infocommands.yml" description="Custom multi-line informational chat commands." href="/minecraft-plugin/superlobbydeluxe/infocommands/" />
+	<LinkCard title="items.yml" description="Interactive hotbar lobby items with cooldowns and permissions." href="/minecraft-plugin/superlobbydeluxe/items/" />
+</CardGrid>
