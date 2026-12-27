@@ -1,28 +1,29 @@
 ---
-title: Introducción
-description: Qué es SuperLobbyDeluxe y qué ofrece.
+title: Introduction
+description: What SuperLobbyDeluxe is and what features it provides.
 ---
 
-**SuperLobbyDeluxe** (`v4.7.7`, autor **PedroJM96**) es un plugin modular para la gestión
-integral de lobbies en servidores **Spigot / Paper 1.8 – 26.4**. En el servidor se registra
-con el nombre `SuperLobby`.
+**SuperLobbyDeluxe** (`v4.7.7`, author **PedroJM96**) is a modular plugin for comprehensive
+lobby management on **Spigot / Paper 1.8 – 26.4** servers. On the server it registers under
+the name `SuperLobby`.
 
-## Características
+## Features
 
-- **Spawns:** soporte multi-mundo, spawns por permiso y rotación automática (round-robin), con radio de protección configurable.
-- **Ítems de lobby y menús GUI:** entrega de ítems al entrar, reaparecer o cambiar de mundo, con cooldowns, brillo de encantamiento, cabezas personalizadas, precios (Vault) y comandos de apertura dinámicos.
-- **Scoreboard animado:** títulos y líneas animadas, colores **HEX** y hasta 64 caracteres por parte en 1.13 – 26.4 (vía [`CoreBoard`](../../corelibbukkit/scoreboard/)).
-- **Chat y comandos:** formato de chat por grupo (Vault), lista negra de comandos y comandos informativos personalizables.
-- **Anuncios automáticos:** mensajes periódicos en chat, títulos, ActionBar y BossBar.
-- **Primer ingreso y eventos personalizados:** mensajes de bienvenida/salida, sonidos, efectos de poción, fuegos artificiales, libros escritos, kits y comandos.
-- **Protecciones:** romper/colocar/quemar bloques, interacción con bloques y entidades, marcos, cultivos, `jump-pads`, `void-tp`, clima/hora fija y bloqueo de logros.
-- **Filtrado de tab-complete:** lista blanca con bypass por permiso y OP, recargable en caliente y **sin ProtocolLib**.
+- **Spawns:** multi-world support, permission-based spawns, and automatic round-robin rotation, with configurable protection radius.
+- **Lobby items & GUI menus:** give items on join, respawn, or world change, with cooldowns, enchantment glow, custom skulls, Vault prices, and dynamic open commands.
+- **Animated scoreboard:** animated titles and lines, **HEX** colors, and up to 64 characters per part on 1.13 – 26.4 (via [`CoreBoard`](../../corelibbukkit/scoreboard/)).
+- **Chat & commands:** per-group chat formatting (Vault), command blacklist, and customizable info commands.
+- **Automatic announcers:** periodic messages in chat, titles, ActionBar, and BossBar.
+- **First join & custom events:** join/quit messages, sounds, potion effects, fireworks, written books, kits, and commands.
+- **Protections:** block break/place/burn, block and entity interactions, item frames, farmland, `jump-pads`, `void-tp`, fixed weather/time, and achievement hiding.
+- **Tab-complete filtering:** whitelist mode with OP/permission bypass, hot-reloadable and **without ProtocolLib**.
 
-## Siguientes pasos
+## Next Steps
 
-- [Instalación](../instalacion/)
-- [Compatibilidad](../compatibilidad/)
-- [Configuración](../configuracion/)
-- [Comandos y Permisos](../comandos-permisos/)
+- [Installation](../instalacion/)
+- [Compatibility](../compatibilidad/)
+- [Configuration](../configuracion/)
+- [GUI Menus (menus.yml)](../menus/)
+- [Commands & Permissions](../comandos-permisos/)
 
-Sitio oficial: [pedrojm96.com/minecraft-plugin/superlobby](https://pedrojm96.com/minecraft-plugin/superlobby/)
+Official website: [pedrojm96.com/minecraft-plugin/superlobby](https://pedrojm96.com/minecraft-plugin/superlobby/)

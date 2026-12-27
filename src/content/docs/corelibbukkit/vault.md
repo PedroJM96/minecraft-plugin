@@ -1,32 +1,32 @@
 ---
 title: Vault (CoreVault)
-description: Integración segura con economía, permisos y chat de Vault.
+description: Safe integration with Vault economy, permissions, and chat.
 ---
 
-`com.pedrojm96.core.CoreVault` es un wrapper estático y ligero sobre `Economy`, `Permission`
-y `Chat` de Vault. Todas las referencias a `net.milkbowl.vault.*` están aisladas en
-`CoreVaultBridge`, por lo que **no se produce `NoClassDefFoundError` si Vault no está
-instalado**: los métodos simplemente devuelven `false`, `0.0` o `null`.
+`com.pedrojm96.core.CoreVault` is a lightweight static wrapper around Vault's `Economy`,
+`Permission`, and `Chat` providers. All references to `net.milkbowl.vault.*` are isolated in
+`CoreVaultBridge`, so **no `NoClassDefFoundError` occurs if Vault is not installed**:
+methods simply return `false`, `0.0`, or `null`.
 
-## Métodos
+## Methods
 
-| Método | Descripción |
+| Method | Description |
 | :--- | :--- |
-| `static boolean isVaultPresent()` | Vault está instalado y habilitado. |
-| `static boolean setupEconomy()` · `setupPermissions()` · `setupChat()` | Inicializa cada proveedor. |
-| `static boolean setupAll()` | Inicializa los tres proveedores. |
-| `static boolean hasEconomy()` · `hasPermissions()` · `hasChat()` | Comprueba si el proveedor está disponible. |
-| `static double getBalance(OfflinePlayer)` | Saldo (o `0.0` sin economía). |
-| `static boolean setBalance(OfflinePlayer, double)` | Ajusta el saldo al valor indicado (con `depositPlayer`/`withdrawPlayer`). |
-| `static boolean deposit(OfflinePlayer, double)` · `withdraw(OfflinePlayer, double)` | Ingresa o retira dinero. |
-| `static String getPrimaryGroup(Player)` | Grupo principal (proveedor de permisos). |
-| `static String getPrefix(Player)` · `getSuffix(Player)` | Prefijo y sufijo (proveedor de chat). |
-| `static void hookCoreServices()` | Conecta los proveedores con `CoreVariables` y `CoreExecuteComands`. |
-| `static void reset()` | Limpia las referencias cacheadas (útil en `onDisable()`). |
+| `static boolean isVaultPresent()` | Checks if Vault is installed and enabled. |
+| `static boolean setupEconomy()` · `setupPermissions()` · `setupChat()` | Initializes each provider. |
+| `static boolean setupAll()` | Initializes all three providers. |
+| `static boolean hasEconomy()` · `hasPermissions()` · `hasChat()` | Checks whether each provider is available. |
+| `static double getBalance(OfflinePlayer)` | Player balance (or `0.0` without economy). |
+| `static boolean setBalance(OfflinePlayer, double)` | Sets the balance to the target amount (via `depositPlayer`/`withdrawPlayer`). |
+| `static boolean deposit(OfflinePlayer, double)` · `withdraw(OfflinePlayer, double)` | Deposits or withdraws money. |
+| `static String getPrimaryGroup(Player)` | Primary group (permissions provider). |
+| `static String getPrefix(Player)` · `getSuffix(Player)` | Chat prefix and suffix (chat provider). |
+| `static void hookCoreServices()` | Connects providers with `CoreVariables` and `CoreExecuteComands`. |
+| `static void reset()` | Clears cached references (useful in `onDisable()`). |
 
-## Ejemplo
+## Example
 
-Declara Vault como dependencia opcional en tu `plugin.yml`:
+Declare Vault as a soft dependency in `plugin.yml`:
 
 ```yaml
 softdepend: [Vault]
@@ -70,7 +70,7 @@ public final class MyPlugin extends JavaPlugin {
 ```
 
 :::note
-SuperLobbyDeluxe sigue este mismo patrón: llama a `CoreVault.setupAll()` y
-`CoreVault.hookCoreServices()` al iniciar, usa `getPrimaryGroup`/`getPrefix`/`getSuffix` para el
-formato de `chat.yml`, `getBalance` para el `price` de los menús y `CoreVault.reset()` al apagarse.
+SuperLobbyDeluxe follows this exact pattern: it calls `CoreVault.setupAll()` and
+`CoreVault.hookCoreServices()` on startup, uses `getPrimaryGroup`/`getPrefix`/`getSuffix` for
+`chat.yml` formatting, `getBalance` for menu item `price` checks, and `CoreVault.reset()` on shutdown.
 :::

@@ -1,19 +1,19 @@
 ---
 title: Scoreboard (CoreBoard)
-description: Scoreboards laterales animados con CoreBoard y CoreBoardLine.
+description: Animated sidebar scoreboards with CoreBoard and CoreBoardLine.
 ---
 
-`com.pedrojm96.core.scoreboard.CoreBoard` es un motor de sidebar **desacoplado de YAML** y
-**sin tareas internas**: tú decides cuándo llamar a `update()` (normalmente cada tick).
-Solo guarda el `UUID` del jugador (sin referencias fuertes a `Player`).
+`com.pedrojm96.core.scoreboard.CoreBoard` is a sidebar scoreboard engine **decoupled from YAML**
+and **without internal tasks**: you control when `update()` is called (typically every tick).
+It only stores the player's `UUID` (no strong references to `Player`).
 
-Crea el objetivo con `Criteria.DUMMY` en 1.19.2 – 26.4+ (por reflexión) y hace fallback a
-`registerNewObjective(name, "dummy", displayName)` (1.13 – 1.19.1) y
+It creates the objective using `Criteria.DUMMY` on 1.19.2 – 26.4+ (via reflection) and falls
+back to `registerNewObjective(name, "dummy", displayName)` (1.13 – 1.19.1) and
 `registerNewObjective(name, "dummy")` (1.8 – 1.12.2).
 
 ## `CoreBoard`
 
-### Constructores
+### Constructors
 
 ```java
 CoreBoard(Player player, String title)
@@ -22,28 +22,28 @@ CoreBoard(Player player, List<String> titleFrames, int titleInterval, Configurat
 CoreBoard(Player player, List<String> titleFrames, int titleInterval, List<String> staticLines)
 ```
 
-`titleFrames` son los frames de animación del título y `titleInterval` el número de
-llamadas a `update()` entre frames. Las líneas se añaden de arriba abajo (puntuación 15 → 1).
+`titleFrames` are the title animation frames and `titleInterval` is the number of `update()`
+calls between frames. Lines are added top-to-bottom (scores 15 → 1).
 
-### Métodos
+### Methods
 
-| Método | Descripción |
+| Method | Description |
 | :--- | :--- |
-| `void setupLines(ConfigurationSection section)` | Crea líneas desde nodos `<clave>.content` (lista) y `<clave>.update` (int). |
-| `CoreBoardLine addLine(String staticLine)` | Añade una línea estática. |
-| `CoreBoardLine addLine(List<String> content, int updateInterval)` | Añade una línea animada. Devuelve `null` si no hay hueco. |
-| `void update()` | Avanza líneas y título respetando sus intervalos. |
-| `void updateTitle()` / `void updateLines()` | Actualiza solo el título o solo las líneas. |
-| `void show()` | Asigna el scoreboard al jugador si está en línea. |
-| `void destroy()` | Limpia equipos/objetivo y restaura el scoreboard principal. |
-| `UUID getPlayerUUID()` · `Scoreboard getScoreboard()` · `Objective getObjective()` | Accesores. |
-| `List<CoreBoardLine> getLines()` · `boolean isDestroyed()` | Estado. |
+| `void setupLines(ConfigurationSection section)` | Creates lines from `<key>.content` (list) and `<key>.update` (int) nodes. |
+| `CoreBoardLine addLine(String staticLine)` | Adds a static line. |
+| `CoreBoardLine addLine(List<String> content, int updateInterval)` | Adds an animated line. Returns `null` if full. |
+| `void update()` | Advances lines and title according to their intervals. |
+| `void updateTitle()` / `void updateLines()` | Updates only the title or only the lines. |
+| `void show()` | Assigns the scoreboard to the player if online. |
+| `void destroy()` | Cleans up teams/objective and restores the main scoreboard. |
+| `UUID getPlayerUUID()` · `Scoreboard getScoreboard()` · `Objective getObjective()` | Accessors. |
+| `List<CoreBoardLine> getLines()` · `boolean isDestroyed()` | State helpers. |
 
-Títulos y líneas pasan por `CoreVariables.replace(...)` (variables como `<player>`,
-`<displayname>`, `<world>`, `<online>`, `<prefix>`, `<suffix>`, `<rank>` y PlaceholderAPI si está
-habilitado) y por los códigos de color `&`.
+Titles and lines are processed through `CoreVariables.replace(...)` (built-in placeholders such as
+`<player>`, `<displayname>`, `<world>`, `<online>`, `<prefix>`, `<suffix>`, `<rank>`, plus
+PlaceholderAPI if enabled) and `&` color codes.
 
-### Ejemplo
+### Example
 
 ```java
 import java.util.Arrays;
@@ -63,7 +63,7 @@ public final class BoardService {
     private BukkitTask task;
 
     public void start(JavaPlugin plugin) {
-        // CoreBoard no crea tareas: actualizamos todos los tableros cada tick.
+        // CoreBoard creates no tasks: update all boards every tick.
         this.task = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
             for (CoreBoard board : boards.values()) {
                 board.update();
@@ -73,10 +73,10 @@ public final class BoardService {
 
     public void apply(Player player) {
         CoreBoard board = new CoreBoard(player,
-                Arrays.asList("&6&lMI SERVIDOR", "&e&lMI SERVIDOR"), 10);
+                Arrays.asList("&6&lMY SERVER", "&e&lMY SERVER"), 10);
         board.addLine(" ");
-        board.addLine("&7Jugador: &f<player>");
-        board.addLine(Arrays.asList("&aplay.miservidor.net", "&bplay.miservidor.net"), 20);
+        board.addLine("&7Player: &f<player>");
+        board.addLine(Arrays.asList("&aplay.myserver.net", "&bplay.myserver.net"), 20);
         board.show();
         CoreBoard old = boards.put(player.getUniqueId(), board);
         if (old != null) {
@@ -103,7 +103,7 @@ public final class BoardService {
 }
 ```
 
-SuperLobbyDeluxe construye cada tablero directamente desde `board.yml`:
+SuperLobbyDeluxe builds each board directly from `board.yml`:
 
 ```java
 CoreBoard board = new CoreBoard(p, plugin.configBoard.getStringList("settings-title"),
@@ -114,19 +114,19 @@ board.show();
 
 ## `CoreBoardLine`
 
-Cada línea está respaldada por un `Team` y divide el texto entre `prefix` y `suffix` sin
-cortar códigos de color (`§x`) ni secuencias **HEX** (`§x§R§R§G§G§B§B`, 14 caracteres).
+Each line is backed by a `Team` and splits text across `prefix` and `suffix` without
+breaking classic color codes (`§x`) or **HEX** sequences (`§x§R§R§G§G§B§B`, 14 characters).
 
-| Miembro | Descripción |
+| Member | Description |
 | :--- | :--- |
-| `static final int MODERN_MAX_PART_LENGTH = 64` | Límite por parte en 1.13 – 26.4+. |
-| `static final int LEGACY_MAX_PART_LENGTH = 16` | Límite por parte en versiones anteriores a 1.13. |
-| `CoreBoardLine(Player, Team, String)` · `(Player, Team, List<String>, int)` · `(UUID, Team, List<String>, int)` | Constructores (normalmente se crean vía `CoreBoard#addLine`). |
-| `void update()` | Avanza el contador y cambia de frame cuando corresponde. |
-| `void forceUpdate()` | Pasa al siguiente frame inmediatamente. |
-| `void setText(String rawText)` | Aplica un texto concreto (con variables y colores). |
-| `static int getDefaultMaxPartLength()` | 64 o 16 según la versión. |
-| `static String[] splitPrefixSuffix(String text, int maxPartLength)` | División segura del texto. |
+| `static final int MODERN_MAX_PART_LENGTH = 64` | Part limit on 1.13 – 26.4+. |
+| `static final int LEGACY_MAX_PART_LENGTH = 16` | Part limit on versions older than 1.13. |
+| `CoreBoardLine(Player, Team, String)` · `(Player, Team, List<String>, int)` · `(UUID, Team, List<String>, int)` | Constructors (usually created via `CoreBoard#addLine`). |
+| `void update()` | Advances the counter and switches frames when due. |
+| `void forceUpdate()` | Advances to the next frame immediately. |
+| `void setText(String rawText)` | Applies specific text (with variables and colors). |
+| `static int getDefaultMaxPartLength()` | Returns 64 or 16 depending on server version. |
+| `static String[] splitPrefixSuffix(String text, int maxPartLength)` | Safe text splitting. |
 
 ```java
 CoreBoardLine coins = board.addLine("&aCoins: &f0");

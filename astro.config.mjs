@@ -10,10 +10,11 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Minecraft Plugins Docs',
-			description: 'Documentación oficial de SuperLobbyDeluxe y CoreLibBukkit.',
+			description: 'Official documentation for SuperLobbyDeluxe and CoreLibBukkit.',
 			defaultLocale: 'root',
 			locales: {
-				root: { label: 'Español', lang: 'es' },
+				root: { label: 'English', lang: 'en' },
+				es: { label: 'Español', lang: 'es' },
 			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/pedrojm96/minecraft-plugin' },
@@ -21,22 +22,25 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'SuperLobbyDeluxe',
+					translations: { es: 'SuperLobbyDeluxe' },
 					items: [
-						{ label: 'Introducción', slug: 'superlobbydeluxe/introduccion' },
-						{ label: 'Instalación', slug: 'superlobbydeluxe/instalacion' },
-						{ label: 'Compatibilidad', slug: 'superlobbydeluxe/compatibilidad' },
-						{ label: 'Configuración', slug: 'superlobbydeluxe/configuracion' },
-						{ label: 'Comandos y Permisos', slug: 'superlobbydeluxe/comandos-permisos' },
+						{ label: 'Introduction', translations: { es: 'Introducción' }, slug: 'superlobbydeluxe/introduccion' },
+						{ label: 'Installation', translations: { es: 'Instalación' }, slug: 'superlobbydeluxe/instalacion' },
+						{ label: 'Compatibility', translations: { es: 'Compatibilidad' }, slug: 'superlobbydeluxe/compatibilidad' },
+						{ label: 'Configuration', translations: { es: 'Configuración' }, slug: 'superlobbydeluxe/configuracion' },
+						{ label: 'GUI Menus (menus.yml)', translations: { es: 'Menús GUI (menus.yml)' }, slug: 'superlobbydeluxe/menus' },
+						{ label: 'Commands & Permissions', translations: { es: 'Comandos y Permisos' }, slug: 'superlobbydeluxe/comandos-permisos' },
 					],
 				},
 				{
 					label: 'CoreLibBukkit',
+					translations: { es: 'CoreLibBukkit' },
 					items: [
-						{ label: 'Inicio rápido', slug: 'corelibbukkit/inicio-rapido' },
-						{ label: 'Utilidades de compatibilidad', slug: 'corelibbukkit/compatibilidad' },
-						{ label: 'Tab-Complete', slug: 'corelibbukkit/tab-complete' },
-						{ label: 'Scoreboard (CoreBoard)', slug: 'corelibbukkit/scoreboard' },
-						{ label: 'Vault (CoreVault)', slug: 'corelibbukkit/vault' },
+						{ label: 'Quick Start', translations: { es: 'Inicio rápido' }, slug: 'corelibbukkit/inicio-rapido' },
+						{ label: 'Compatibility Utilities', translations: { es: 'Utilidades de compatibilidad' }, slug: 'corelibbukkit/compatibilidad' },
+						{ label: 'Tab-Complete', translations: { es: 'Tab-Complete' }, slug: 'corelibbukkit/tab-complete' },
+						{ label: 'Scoreboard (CoreBoard)', translations: { es: 'Scoreboard (CoreBoard)' }, slug: 'corelibbukkit/scoreboard' },
+						{ label: 'Vault (CoreVault)', translations: { es: 'Vault (CoreVault)' }, slug: 'corelibbukkit/vault' },
 					],
 				},
 			],

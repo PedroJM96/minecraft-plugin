@@ -1,22 +1,22 @@
 ---
 title: Tab-Complete
-description: Bloqueo de tab-complete con CoreTabBlocker y CoreLegacyTabBlocker, sin ProtocolLib.
+description: Tab-complete filtering with CoreTabBlocker and CoreLegacyTabBlocker, without ProtocolLib.
 ---
 
-CoreLibBukkit bloquea o filtra el autocompletado de comandos **sin ProtocolLib** y sin leer
-archivos YAML (la configuración se pasa por código).
+CoreLibBukkit blocks or filters command tab-completion **without ProtocolLib** and without
+reading YAML files (configuration is passed programmatically).
 
-| Clase | Versiones | Mecanismo |
+| Class | Versions | Mechanism |
 | :--- | :--- | :--- |
-| `CoreTabBlocker` | 1.8 – 26.4+ (fachada) | Elige automáticamente el mecanismo según `CoreVersion`. |
-| ↳ modo moderno | 1.13 – 26.4+ | `PlayerCommandSendEvent` + `TabCompleteEvent` y `Player#updateCommands()`. |
-| ↳ `CoreLegacyTabBlocker` | 1.8 – 1.12.2 | Interceptor Netty (`ChannelDuplexHandler`) para `PacketPlayInTabComplete`. |
+| `CoreTabBlocker` | 1.8 – 26.4+ (facade) | Automatically selects the mechanism based on `CoreVersion`. |
+| ↳ modern mode | 1.13 – 26.4+ | `PlayerCommandSendEvent` + `TabCompleteEvent` and `Player#updateCommands()`. |
+| ↳ `CoreLegacyTabBlocker` | 1.8 – 1.12.2 | Netty interceptor (`ChannelDuplexHandler`) for `PacketPlayInTabComplete`. |
 
 ## `CoreTabBlocker`
 
-`com.pedrojm96.core.command.CoreTabBlocker` es la clase que debes usar normalmente.
+`com.pedrojm96.core.command.CoreTabBlocker` is the class you should use directly.
 
-### Constructores
+### Constructors
 
 ```java
 CoreTabBlocker(CorePlugin plugin, boolean enabled, String bypassPermission,
@@ -27,25 +27,25 @@ CoreTabBlocker(Plugin plugin, CoreLog log, boolean enabled, String bypassPermiss
                boolean whitelistMode, Collection<String> commands)
 ```
 
-- `bypassPermission`: permiso de bypass; si es `null` o vacío, solo los OP tienen bypass.
-- `whitelistMode`: `true` = solo se permiten los comandos de la lista; `false` = se bloquean los de la lista.
-- `commands`: se normalizan (se quita `/`, se pasa a minúsculas y se elimina el prefijo `plugin:`).
+- `bypassPermission`: bypass permission node; if `null` or empty, only OPs bypass.
+- `whitelistMode`: `true` = only allow listed commands; `false` = block listed commands.
+- `commands`: normalized automatically (leading `/` removed, lowercased, `plugin:` prefix stripped).
 
-### Métodos
+### Methods
 
-| Método | Descripción |
+| Method | Description |
 | :--- | :--- |
-| `void enable()` | Registra el listener (sin duplicarlo) y aplica la configuración a los jugadores conectados. |
-| `void disable()` | Desregistra el listener; en legacy retira todos los handlers Netty. |
-| `void updateConfig(boolean enabled, String bypassPermission, boolean whitelistMode, Collection<String> commands)` | Recarga en caliente. |
-| `void reload(...)` | Alias de `updateConfig` con los mismos parámetros. |
-| `boolean isEnabled()` | Activo y habilitado por configuración. |
-| `boolean isModernMode()` | `true` en 1.13+; `false` si usa Netty legacy. |
-| `boolean hasBypass(Player)` | OP o con el permiso de bypass. |
-| `boolean shouldBlockCommand(String)` / `shouldBlockTabInput(String)` | Evalúan un comando o buffer según la configuración. |
+| `void enable()` | Registers the listener (without duplicating) and applies config to online players. |
+| `void disable()` | Unregisters the listener; on legacy removes all Netty handlers. |
+| `void updateConfig(boolean enabled, String bypassPermission, boolean whitelistMode, Collection<String> commands)` | Hot-reloads configuration. |
+| `void reload(...)` | Alias of `updateConfig` with the same parameters. |
+| `boolean isEnabled()` | Active and enabled by configuration. |
+| `boolean isModernMode()` | `true` on 1.13+; `false` when using legacy Netty. |
+| `boolean hasBypass(Player)` | OP or has the bypass permission. |
+| `boolean shouldBlockCommand(String)` / `shouldBlockTabInput(String)` | Evaluates a command or input buffer against the current config. |
 | `static String normalizeCommand(String)` | `"/Bukkit:PL arg"` → `"pl"`. |
 
-### Ejemplo
+### Example
 
 ```java
 import java.util.Arrays;
@@ -80,7 +80,7 @@ public final class MyPlugin extends JavaPlugin {
 }
 ```
 
-SuperLobbyDeluxe lo crea así a partir de `config.yml`:
+SuperLobbyDeluxe initializes it from `config.yml` like this:
 
 ```java
 this.tabBlocker = new CoreTabBlocker(
@@ -94,19 +94,19 @@ this.tabBlocker.enable();
 
 ## `CoreLegacyTabBlocker`
 
-`com.pedrojm96.core.command.CoreLegacyTabBlocker` es el interceptor de bajo nivel para
-Spigot **1.8 – 1.12.2** (`v1_8_R1` – `v1_12_R1`). `CoreTabBlocker` lo gestiona
-automáticamente (inyección en `PlayerJoinEvent`, retirada en `PlayerQuitEvent`), así que solo
-necesitas usarlo directamente para casos avanzados. En 1.13+ es un **no-op seguro**.
+`com.pedrojm96.core.command.CoreLegacyTabBlocker` is the low-level interceptor for
+Spigot **1.8 – 1.12.2** (`v1_8_R1` – `v1_12_R1`). `CoreTabBlocker` manages it automatically
+(injecting on `PlayerJoinEvent`, uninjecting on `PlayerQuitEvent`), so you only need it directly
+for custom use cases. On 1.13+ it is a **safe no-op**.
 
-| Miembro | Descripción |
+| Member | Description |
 | :--- | :--- |
-| `CoreLegacyTabBlocker(CorePlugin)` · `(Plugin, CoreLog)` · `(String pluginName, CoreLog)` | El handler se llama `corelib_tab_blocker_<plugin>`. |
-| `static boolean isSupported()` | `true` solo en 1.8 – 1.12.2. |
-| `String getHandlerName()` | Nombre del handler en el pipeline de Netty. |
-| `void inject(Player, Predicate<String> shouldBlock)` | Si el predicado devuelve `true` para el texto pedido, el paquete se descarta. |
-| `void uninject(Player)` · `uninject(UUID)` | Retira el handler de un jugador. |
-| `void uninjectAll()` | Retira todos los handlers (úsalo en `onDisable()`). |
+| `CoreLegacyTabBlocker(CorePlugin)` · `(Plugin, CoreLog)` · `(String pluginName, CoreLog)` | Handler name is `corelib_tab_blocker_<plugin>`. |
+| `static boolean isSupported()` | `true` only on 1.8 – 1.12.2. |
+| `String getHandlerName()` | Netty pipeline handler name. |
+| `void inject(Player, Predicate<String> shouldBlock)` | If the predicate returns `true` for the requested text, the packet is dropped. |
+| `void uninject(Player)` · `uninject(UUID)` | Removes the handler for a player. |
+| `void uninjectAll()` | Removes all handlers (call in `onDisable()`). |
 
 ```java
 import org.bukkit.entity.Player;

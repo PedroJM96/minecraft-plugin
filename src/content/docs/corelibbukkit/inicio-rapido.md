@@ -1,29 +1,28 @@
 ---
-title: Inicio rápido
-description: Cómo añadir CoreLibBukkit 2.1.2 a tu proyecto Maven.
+title: Quick Start
+description: How to add CoreLibBukkit 2.1.2 to your Maven project.
 ---
 
-**CoreLibBukkit** es la librería utilitaria compartida por los plugins de PedroJM96 para
-**Bukkit / Spigot / Paper 1.8 – 26.4**, diseñada para funcionar en múltiples versiones
-**sin depender de ProtocolLib**.
+**CoreLibBukkit** is the shared utility library used by PedroJM96's **Bukkit / Spigot / Paper 1.8 – 26.4**
+plugins, designed to work across multiple Minecraft versions **without depending on ProtocolLib**.
 
-| Aspecto | Soporte |
+| Aspect | Support |
 | :--- | :--- |
-| **Artefacto Maven** | `com.pedrojm96:CoreLibBukkit:2.1.2` |
+| **Maven Artifact** | `com.pedrojm96:CoreLibBukkit:2.1.2` |
 | **Bytecode** | Java 8 (`major version: 52`) |
-| **Runtime** | Java 8, 17 y 21 |
-| **Servidores** | Spigot / Paper 1.8 – 26.4 |
+| **Runtime** | Java 8, 17, and 21 |
+| **Servers** | Spigot / Paper 1.8 – 26.4 |
 
-## 1. Instalar en el repositorio local
+## 1. Install in Your Local Repository
 
-La librería no se publica en un repositorio remoto: compílala e instálala en `~/.m2`
-desde la raíz del proyecto `CoreLibBukkit`:
+The library is not published to a remote repository: build and install it into `~/.m2`
+from the `CoreLibBukkit` project root:
 
 ```bash
 mvn clean install
 ```
 
-## 2. Añadir la dependencia
+## 2. Add the Dependency
 
 ```xml
 <dependency>
@@ -34,11 +33,11 @@ mvn clean install
 </dependency>
 ```
 
-## 3. Empaquetar y relocalizar
+## 3. Shade & Relocate
 
-CoreLibBukkit **no es un plugin** (no tiene `plugin.yml`): se empaqueta dentro de tu `.jar`
-con `maven-shade-plugin`. Relocaliza el paquete para evitar colisiones con otros plugins
-que usen otra versión de la librería:
+CoreLibBukkit **is not a plugin** (it has no `plugin.yml`): it is packaged inside your `.jar`
+using `maven-shade-plugin`. Relocate the package to avoid collisions with other plugins
+using a different version of the library:
 
 ```xml
 <plugin>
@@ -55,7 +54,7 @@ que usen otra versión de la librería:
                 <relocations>
                     <relocation>
                         <pattern>com.pedrojm96.core</pattern>
-                        <shadedPattern>tu.paquete.core</shadedPattern>
+                        <shadedPattern>your.package.core</shadedPattern>
                     </relocation>
                 </relocations>
             </configuration>
@@ -65,15 +64,15 @@ que usen otra versión de la librería:
 ```
 
 :::note
-SuperLobbyDeluxe usa exactamente esta configuración (`scope` `compile` y relocalización a
-`com.pedrojm96.superlobby`). Las APIs de terceros (Spigot, Vault, PlaceholderAPI,
-ViaVersion, Netty…) se declaran como `provided` y no se empaquetan.
+SuperLobbyDeluxe uses this exact setup (`compile` scope and relocation to
+`com.pedrojm96.superlobby`). Third-party APIs (Spigot, Vault, PlaceholderAPI,
+ViaVersion, Netty, etc.) are declared as `provided` and are not shaded.
 :::
 
-## Interfaz `CorePlugin`
+## `CorePlugin` Interface
 
-Varias clases (`CoreTabBlocker`, `CoreLegacyTabBlocker`…) aceptan un `CorePlugin`, que
-expone el logger y la instancia del plugin:
+Several classes (`CoreTabBlocker`, `CoreLegacyTabBlocker`, etc.) accept a `CorePlugin`, which
+exposes the logger and plugin instance:
 
 ```java
 public interface CorePlugin {
@@ -82,11 +81,11 @@ public interface CorePlugin {
 }
 ```
 
-También aceptan directamente un `org.bukkit.plugin.Plugin`, así que implementarla es opcional.
+They also accept a `org.bukkit.plugin.Plugin` directly, so implementing `CorePlugin` is optional.
 
-## Módulos documentados
+## Documented Modules
 
-- [Utilidades de compatibilidad](../compatibilidad/): `CoreSoundCompat`, `CorePotionCompat`, `CoreFirework`, `CoreMaterial`, `CoreUtils`.
+- [Compatibility Utilities](../compatibilidad/): `CoreSoundCompat`, `CorePotionCompat`, `CoreFirework`, `CoreMaterial`, `CoreUtils`.
 - [Tab-Complete](../tab-complete/): `CoreTabBlocker`, `CoreLegacyTabBlocker`.
 - [Scoreboard](../scoreboard/): `CoreBoard`, `CoreBoardLine`.
 - [Vault](../vault/): `CoreVault`.

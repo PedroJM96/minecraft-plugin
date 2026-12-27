@@ -1,46 +1,46 @@
 ---
-title: Instalación
-description: Cómo instalar o compilar SuperLobbyDeluxe.
+title: Installation
+description: How to install or build SuperLobbyDeluxe.
 ---
 
-## Requisitos
+## Requirements
 
-- Servidor **Spigot o Paper 1.8 – 26.4**.
-- Java **8**, **17** o **21** (según lo que exija la versión del servidor).
-- **No requiere ProtocolLib** ni ningún plugin obligatorio: [`CoreLibBukkit`](../../corelibbukkit/inicio-rapido/)
-  y bStats van **empaquetados (shaded)** dentro del `.jar`.
+- **Spigot or Paper 1.8 – 26.4** server.
+- Java **8**, **17**, or **21** (depending on your server version).
+- **No ProtocolLib** or mandatory external plugins required: [`CoreLibBukkit`](../../corelibbukkit/inicio-rapido/)
+  and bStats are **shaded** inside the `.jar`.
 
-### Dependencias opcionales (`softdepend`)
+### Optional Dependencies (`softdepend`)
 
-Declaradas en `plugin.yml` como `softdepend: [PlaceholderAPI,Vault,PlayerPoints,ViaVersion]`:
+Declared in `plugin.yml` as `softdepend: [PlaceholderAPI,Vault,PlayerPoints,ViaVersion]`:
 
-| Plugin | Versión API | Función |
+| Plugin | API Version | Purpose |
 | :--- | :--- | :--- |
-| **PlaceholderAPI** | `2.11.6` | Variables dinámicas en mensajes, scoreboard, tab, menús y anuncios. |
-| **Vault** | `1.7.1` | Permisos, prefijos/sufijos de chat y economía (`price` en menús). |
-| **PlayerPoints** | `3.2.7` | Soporte de puntos en la ejecución de comandos. |
-| **ViaVersion** | `5.1.1` | Verificación de versión del cliente en ítems y menús (`version-check`). |
+| **PlaceholderAPI** | `2.11.6` | Dynamic placeholders in messages, scoreboard, tab, menus, and announcers. |
+| **Vault** | `1.7.1` | Permissions, chat prefixes/suffixes, and economy (`price` in menus). |
+| **PlayerPoints** | `3.2.7` | Points support in command execution. |
+| **ViaVersion** | `5.1.1` | Client version checking in items and menus (`version-check`). |
 
-## Instalar el plugin
+## Installing the Plugin
 
-1. Copia `SuperLobbyDeluxe-4.7.7-shaded.jar` en la carpeta `plugins/` del servidor.
-2. Reinicia el servidor (evita `/reload`).
-3. Edita los archivos generados en `plugins/SuperLobby/`.
-4. Aplica los cambios con `/superlobby reload` (o `/sl reload`).
+1. Copy `SuperLobbyDeluxe-4.7.7-shaded.jar` into your server's `plugins/` folder.
+2. Restart the server (avoid `/reload`).
+3. Edit the generated files in `plugins/SuperLobby/`.
+4. Apply changes with `/superlobby reload` (or `/sl reload`).
 
-## Compilar desde el código fuente
+## Building from Source
 
-Requisitos: **JDK 8+** y **Maven 3.8+**.
+Requirements: **JDK 8+** and **Maven 3.8+**.
 
-1. Instala `CoreLibBukkit:2.1.2` en tu repositorio Maven local, desde la raíz de `CoreLibBukkit`:
+1. Install `CoreLibBukkit:2.1.2` into your local Maven repository from the `CoreLibBukkit` root:
    ```bash
    mvn clean install
    ```
-2. Compila SuperLobbyDeluxe desde la raíz de su repositorio (módulos `plugin` → `loader`):
+2. Build SuperLobbyDeluxe from its repository root (`plugin` → `loader` modules):
    ```bash
    mvn clean package
    ```
-3. El artefacto final queda en:
+3. The final artifact is generated at:
    ```text
    loader/target/SuperLobbyDeluxe-4.7.7-shaded.jar
    ```

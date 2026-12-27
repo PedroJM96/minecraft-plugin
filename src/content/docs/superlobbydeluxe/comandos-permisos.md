@@ -1,64 +1,64 @@
 ---
-title: Comandos y Permisos
-description: Comandos y nodos de permiso de SuperLobbyDeluxe.
+title: Commands & Permissions
+description: Commands and permission nodes for SuperLobbyDeluxe.
 ---
 
-## Comandos
+## Commands
 
-El comando principal es `/superlobby` (alias `/sl`) y requiere `superlobby.use`.
+The main command is `/superlobby` (alias `/sl`) and requires `superlobby.use`.
 
-| Comando | Descripción | Permiso |
+| Command | Description | Permission |
 | :--- | :--- | :--- |
-| `/spawn` | Teletransporta al spawn del lobby. | `superlobby.use` |
-| `/spawn <nombre>` | Teletransporta a un spawn concreto. | `superlobby.use` |
-| `/spawn <nombre> <jugador>` | Teletransporta a otro jugador en línea a un spawn. | `superlobby.admin` |
-| `/superlobby help` · `/sl ?` | Muestra la ayuda de comandos. | `superlobby.use` |
-| `/superlobby reload` | Recarga la configuración, los mensajes, ítems, menús, anuncios, scoreboard y tab-complete. | `superlobby.admin` |
-| `/superlobby setspawn <nombre>` | Crea o actualiza un spawn en tu ubicación actual. | `superlobby.admin` |
-| `/superlobby remspawn <nombre\|all>` | Elimina un spawn o todos. | `superlobby.admin` |
-| `/superlobby setspawnpermission <nombre> <permiso>` | Asigna un permiso requerido a un spawn. | `superlobby.admin` |
-| `/superlobby setspawnradius <nombre> <radio>` | Define el radio de protección (numérico) de un spawn. | `superlobby.admin` |
-| `/superlobby openmenu <jugador> <menú>` | Abre un menú GUI a un jugador en línea. | `superlobby.admin` |
+| `/spawn` | Teleports you to the lobby spawn. | `superlobby.use` |
+| `/spawn <name>` | Teleports you to a specific spawn. | `superlobby.use` |
+| `/spawn <name> <player>` | Teleports another online player to a spawn. | `superlobby.admin` |
+| `/superlobby help` · `/sl ?` | Displays command help. | `superlobby.use` |
+| `/superlobby reload` | Reloads configuration, messages, items, menus, announcers, scoreboard, and tab-complete. | `superlobby.admin` |
+| `/superlobby setspawn <name>` | Creates or updates a spawn at your current location. | `superlobby.admin` |
+| `/superlobby remspawn <name\|all>` | Removes a specific spawn or all spawns. | `superlobby.admin` |
+| `/superlobby setspawnpermission <name> <perm>` | Assigns a required permission to a spawn. | `superlobby.admin` |
+| `/superlobby setspawnradius <name> <radius>` | Sets the numeric protection radius for a spawn. | `superlobby.admin` |
+| `/superlobby openmenu <player> <menu>` | Opens a GUI menu for an online player. | `superlobby.admin` |
 
 :::note
-`/spawn` solo se registra si `command-spawn: true` en `config.yml`. Los subcomandos
-`setspawn`, `remspawn`, `setspawnpermission` y `setspawnradius` no se pueden usar desde la consola.
+`/spawn` is only registered if `command-spawn: true` in `config.yml`. The subcommands
+`setspawn`, `remspawn`, `setspawnpermission`, and `setspawnradius` cannot be run from console.
 :::
 
-### Comandos dinámicos
+### Dynamic Commands
 
-Además se registran comandos definidos en la configuración:
+Additional commands are registered from configuration:
 
-- **Menús** (`menus.yml`): cada menú registra su `settings-open-commands` (por defecto `/menu`, `/game`, `/profile`, `/shop`) protegido por `settings-permission`.
-- **Comandos informativos** (`infocommands.yml`, si `info-commands: true`): cada entrada registra su `command` (por defecto `/info`, `/youtubers`, `/socialpages`, `/rewards`, `/rules`, `/help`) protegido por su `permission`.
+- **Menus** (`menus.yml`): each menu registers its `settings-open-commands` (by default `/menu`, `/game`, `/profile`, `/shop`) guarded by `settings-permission`.
+- **Info commands** (`infocommands.yml`, when `info-commands: true`): each entry registers its `command` (by default `/info`, `/youtubers`, `/socialpages`, `/rewards`, `/rules`, `/help`) guarded by its `permission`.
 
-## Permisos declarados en `plugin.yml`
+## Permissions Declared in `plugin.yml`
 
-| Permiso | Descripción | Por defecto |
+| Permission | Description | Default |
 | :--- | :--- | :--- |
-| `superlobby.admin` | Acceso a todos los comandos administrativos. | `op` |
-| `superlobby.staff` | Bypass de las protecciones del lobby (en modo creativo) y de las restricciones de tab-complete. | `op` |
-| `superlobby.use` | Acceso a los comandos básicos, como `/spawn`. | `true` |
+| `superlobby.admin` | Access to all administrative commands. | `op` |
+| `superlobby.staff` | Bypass lobby world protections (in creative mode) and tab-complete restrictions. | `op` |
+| `superlobby.use` | Access to basic commands such as `/spawn`. | `true` |
 
-## Permisos usados en el código
+## Permissions Checked in Code
 
-Estos nodos los comprueba el plugin pero no se declaran en `plugin.yml` (por defecto solo los tienen los OP):
+These nodes are checked by the plugin but not declared in `plugin.yml` (by default only OPs have them):
 
-| Permiso | Efecto |
+| Permission | Effect |
 | :--- | :--- |
-| `join.bypass.clearinventory` | No se vacía el inventario al entrar (requiere `join-clear-inventory-bypass: true`). |
-| `join.bypass.clearchat` | No se limpia el chat al entrar (requiere `join-clear-chat-bypass: true`). |
-| `superLobby.chat.color` | Permite usar códigos de color `&` en el chat (si `chat-format.enable: true`). |
-| `superLobby.chat.magic` | Permite usar el formato mágico `&k` en el chat. |
+| `join.bypass.clearinventory` | Keeps inventory on join (requires `join-clear-inventory-bypass: true`). |
+| `join.bypass.clearchat` | Skips clearing chat on join (requires `join-clear-chat-bypass: true`). |
+| `superLobby.chat.color` | Allows `&` color codes in chat (when `chat-format.enable: true`). |
+| `superLobby.chat.magic` | Allows `&k` magic formatting in chat. |
 
-## Permisos configurables (valores por defecto)
+## Configurable Permissions (Defaults)
 
-| Archivo / clave | Permiso por defecto |
+| File / Key | Default Permission |
 | :--- | :--- |
 | `config.yml` → `commands-blacklist.bypass` | `superlobby.admin` |
 | `config.yml` → `disable-tab-complete.bypass` | `superlobby.staff` |
 | `items.yml` → `permission` | `superlobby.items.menu`, `superlobby.items.game`, `superlobby.items.profile` |
 | `menus.yml` → `settings-permission` | `superlobby.menu.menu`, `superlobby.menu.game`, `superlobby.menu.profile`, `superlobby.menu.shop` |
-| `menus.yml` → `permission` (ítems) | `superlobby.permission-view`, `superlobby.server.builder`, `superlobby.diamond`, `superlobby.gold` |
+| `menus.yml` → `permission` (items) | `superlobby.permission-view`, `superlobby.server.builder`, `superlobby.diamond`, `superlobby.gold` |
 | `infocommands.yml` → `permission` | `superlobby.info`, `superlobby.youtubers`, `superlobby.socialpages`, `superlobby.rewards`, `superlobby.rules`, `superlobby.help` |
 | `customevents.yml` → `permission` | `superlobby.owner`, `superlobby.staff`, `superlobby.god`, `superlobby.vip++`, `superlobby.vip`, `superlobby.default` |

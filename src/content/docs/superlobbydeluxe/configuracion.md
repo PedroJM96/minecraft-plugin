@@ -1,49 +1,48 @@
 ---
-title: Configuración
-description: Referencia de los archivos YAML de SuperLobbyDeluxe con sus valores por defecto.
+title: Configuration
+description: Reference for SuperLobbyDeluxe YAML files and their default values.
 ---
 
-Todos los archivos se generan en `plugins/SuperLobby/` en el primer arranque. Tras editarlos,
-aplica los cambios con `/superlobby reload`. Los bloques siguientes son **extractos de los
-archivos por defecto** (sin la cabecera ASCII).
+All configuration files are generated in `plugins/SuperLobby/` on first startup. After editing
+them, apply your changes with `/superlobby reload`.
 
-| Archivo | Propósito |
+| File | Purpose |
 | :--- | :--- |
-| `config.yml` | Ajustes generales, idioma, protecciones, `void-tp`, `jump-pads`, tab, títulos, BossBar, ActionBar, MOTD, blacklist de comandos y tab-complete. |
-| `spawn.yml` | Spawns, permisos asignados y radios de protección (se gestiona con los comandos `/sl setspawn…`). |
-| `items.yml` | Ítems del lobby. |
-| `menus.yml` | Menús GUI. |
-| `board.yml` | Scoreboard animado. |
-| `chat.yml` | Formato de chat por grupo (Vault). |
-| `announcer.yml` | Anuncios automáticos. |
-| `firstjoin.yml` | Acciones en el primer ingreso. |
-| `infocommands.yml` | Comandos informativos. |
-| `customevents.yml` | Eventos de entrada/salida por permiso. |
-| `messages_*.yml` | Traducciones (`EN`, `ES`, `NL`, `RU`, `ZH`). |
+| `config.yml` | General settings, language, protections, `void-tp`, `jump-pads`, tab, titles, BossBar, ActionBar, MOTD, command blacklist, and tab-complete. |
+| `spawn.yml` | Spawn locations, assigned permissions, and protection radii (managed via `/sl setspawn…` commands). |
+| `items.yml` | Lobby items. |
+| `menus.yml` | GUI menus. |
+| `board.yml` | Animated scoreboard. |
+| `chat.yml` | Per-group chat formatting (Vault). |
+| `announcer.yml` | Automatic announcers. |
+| `firstjoin.yml` | First-join actions. |
+| `infocommands.yml` | Custom info commands. |
+| `customevents.yml` | Permission-based join/quit events. |
+| `messages_*.yml` | Plugin translations (`EN`, `ES`, `NL`, `RU`, `ZH`). |
 
 ## `config.yml`
 
-Archivo principal de configuración en `plugins/SuperLobby/config.yml`.
+Main configuration file at `plugins/SuperLobby/config.yml`.
 
-### Opciones generales y al entrar
+### General & Join Options
 
-| Clave | Valor por defecto | Descripción |
+| Key | Default | Description |
 | :--- | :--- | :--- |
-| `debug` | `false` | Activa mensajes de depuración para desarrolladores. |
-| `newconfig` | `true` | Marca interna del formato de configuración actual. |
-| `update-check` | `true` | Comprueba si hay nuevas versiones disponibles al iniciar o entrar. |
-| `prefix` | `'&6SuperLobby &e>> &7'` | Prefijo usado en los mensajes del plugin. |
-| `messages` | `EN` | Idioma de los mensajes (`EN`, `ES`, `NL`, `RU`, `ZH`). |
-| `join-clear-inventory` | `true` | Limpia el inventario del jugador al entrar al servidor. |
-| `join-clear-inventory-bypass` | `false` | Si es `true`, los jugadores con `join.bypass.clearinventory` conservan su inventario. |
-| `join-clear-chat` | `true` | Limpia el chat del jugador al entrar al servidor. |
-| `join-clear-chat-bypass` | `false` | Si es `true`, los jugadores con `join.bypass.clearchat` no ven el chat limpio. |
-| `join-spawn` | `true` | Teletransporta al jugador al spawn al conectarse. |
-| `command-spawn` | `true` | Habilita y registra el comando `/spawn`. |
-| `info-commands` | `true` | Activa los comandos informativos definidos en `infocommands.yml`. |
-| `custom-events` | `true` | Activa los eventos personalizados de entrada/salida definidos en `customevents.yml`. |
-| `disable-achievements` | `true` | Oculta los logros/avances en el servidor (compatible con **Paper 26.4** mediante reflexión en `GameRule` vía `CoreUtils.setGameRule`). |
-| `menu` | `true` | Activa los menús GUI definidos en `menus.yml`. |
+| `debug` | `false` | Enables developer debug logging. |
+| `newconfig` | `true` | Internal marker for the current config format. |
+| `update-check` | `true` | Checks for new plugin updates on startup or join. |
+| `prefix` | `'&6SuperLobby &e>> &7'` | Prefix used in plugin messages. |
+| `messages` | `EN` | Plugin message language (`EN`, `ES`, `NL`, `RU`, `ZH`). |
+| `join-clear-inventory` | `true` | Clears the player's inventory on join. |
+| `join-clear-inventory-bypass` | `false` | When `true`, players with `join.bypass.clearinventory` keep their inventory. |
+| `join-clear-chat` | `true` | Clears the player's chat on join. |
+| `join-clear-chat-bypass` | `false` | When `true`, players with `join.bypass.clearchat` skip chat clearing. |
+| `join-spawn` | `true` | Teleports the player to spawn on join. |
+| `command-spawn` | `true` | Enables and registers the `/spawn` command. |
+| `info-commands` | `true` | Enables custom info commands defined in `infocommands.yml`. |
+| `custom-events` | `true` | Enables custom join/quit events defined in `customevents.yml`. |
+| `disable-achievements` | `true` | Hides achievements/advancements (compatible with **Paper 26.4** via `GameRule` reflection in `CoreUtils.setGameRule`). |
+| `menu` | `true` | Enables GUI menus defined in `menus.yml`. |
 
 ```yaml
 debug: false
@@ -63,15 +62,15 @@ disable-achievements: true
 menu: true
 ```
 
-### Protecciones por mundo
+### World Protections
 
-Todas las protecciones comparten exactamente la misma estructura de tres claves:
+All protections share the exact same three-key structure:
 
-| Subclave | Tipo | Descripción |
+| Subkey | Type | Description |
 | :--- | :--- | :--- |
-| `enable` | `boolean` | Activa o desactiva la protección. |
-| `use-spawn-radius` | `boolean` | Si es `true`, la protección solo aplica dentro del radio configurado en `spawn.yml`; si es `false`, aplica en todo el mundo. |
-| `world` | `lista` | Lista de mundos donde está activa la protección (por defecto `lobby` y `auth`). |
+| `enable` | `boolean` | Enables or disables the protection. |
+| `use-spawn-radius` | `boolean` | When `true`, applies only within the radius configured in `spawn.yml`; when `false`, applies to the whole world. |
+| `world` | `list` | List of worlds where the protection is active (defaults to `lobby` and `auth`). |
 
 ```yaml
 disable-block-break:
@@ -82,57 +81,57 @@ disable-block-break:
   - 'auth'
 ```
 
-:::note[Bypass de protecciones]
-Los jugadores con `OP` o con el permiso `superlobby.staff` (en modo creativo) pueden omitir las protecciones del lobby.
+:::note[Protection Bypass]
+Players with `OP` or the `superlobby.staff` permission (in creative mode) bypass lobby protections.
 :::
 
-#### Interacciones
+#### Interactions
 
-| Clave | Por defecto (`enable`) | Qué bloquea o protege |
+| Key | Default (`enable`) | What it blocks or protects |
 | :--- | :--- | :--- |
-| `disable-daylight-sensor-interaction` | `true` | Interacción con sensores de luz solar. |
-| `disable-dropper-interaction` | `true` | Interacción con soltadores (*droppers*). |
-| `disable-hopper-interaction` | `true` | Interacción con tolvas (*hoppers*). |
-| `disable-fence-gate-interaction` | `true` | Apertura/cierre de puertas de valla. |
-| `disable-trapdoor-interaction` | `true` | Apertura/cierre de trampillas. |
-| `disable-button-interaction` | `true` | Pulsación de botones. |
-| `disable-dispenser-interaction` | `true` | Interacción con dispensadores. |
-| `disable-noteblock-interaction` | `true` | Interacción con bloques musicales. |
-| `disable-armorstands-interaction` | `true` | Interacción con soportes de armadura (*Armor Stands*). |
-| `disable-door-interaction` | `true` | Apertura/cierre de puertas. |
-| `frame-protect` | `true` | Protección de marcos de ítems (*Item Frames*). |
-| `farm-protect` | `true` | Protección de cultivos frente a pisoteo. |
+| `disable-daylight-sensor-interaction` | `true` | Interaction with daylight sensors. |
+| `disable-dropper-interaction` | `true` | Interaction with droppers. |
+| `disable-hopper-interaction` | `true` | Interaction with hoppers. |
+| `disable-fence-gate-interaction` | `true` | Opening/closing fence gates. |
+| `disable-trapdoor-interaction` | `true` | Opening/closing trapdoors. |
+| `disable-button-interaction` | `true` | Pressing buttons. |
+| `disable-dispenser-interaction` | `true` | Interaction with dispensers. |
+| `disable-noteblock-interaction` | `true` | Interaction with note blocks. |
+| `disable-armorstands-interaction` | `true` | Interaction with Armor Stands. |
+| `disable-door-interaction` | `true` | Opening/closing doors. |
+| `frame-protect` | `true` | Protects Item Frames. |
+| `farm-protect` | `true` | Protects farmland from trampling. |
 
-#### Mundo, bloques e inventario
+#### World, Blocks & Inventory
 
-| Clave | Por defecto (`enable`) | Qué bloquea o protege |
+| Key | Default (`enable`) | What it blocks or protects |
 | :--- | :--- | :--- |
-| `disable-rain` | `true` | Evita la lluvia en los mundos listados. |
-| `disable-block-break` | `true` | Impide romper bloques. |
-| `disable-block-place` | `true` | Impide colocar bloques. |
-| `disable-block-burn` | `true` | Impide que los bloques se quemen por fuego. |
-| `disable-drop-item` | `true` | Impide soltar ítems del inventario. |
-| `disable-item-move` | `true` | Impide mover ítems dentro del inventario. |
-| `disable-item-damage` | `true` | Evita el desgaste de durabilidad de los ítems. |
-| `disable-pick-up-items` | `true` | Impide recoger ítems del suelo. |
-| `disable-entity-explode` | `true` | Desactiva explosiones de entidades (TNT, creepers, etc.). |
-| `disable-damage` | `true` | Desactiva todo tipo de daño a jugadores. |
-| `disable-hunger` | `true` | Evita que baje la barra de hambre. |
-| `disable-death-message` | `true` | Oculta los mensajes de muerte en el chat. |
-| `disable-creature-spawn` | `true` | Impide la aparición natural de monstruos y animales. |
-| `clear-drops-on-death` | `true` | Limpia los ítems soltados al morir un jugador. |
+| `disable-rain` | `true` | Prevents rain in listed worlds. |
+| `disable-block-break` | `true` | Prevents breaking blocks. |
+| `disable-block-place` | `true` | Prevents placing blocks. |
+| `disable-block-burn` | `true` | Prevents blocks from burning. |
+| `disable-drop-item` | `true` | Prevents dropping items from inventory. |
+| `disable-item-move` | `true` | Prevents moving items inside inventory. |
+| `disable-item-damage` | `true` | Prevents item durability loss. |
+| `disable-pick-up-items` | `true` | Prevents picking up dropped items. |
+| `disable-entity-explode` | `true` | Disables entity explosions (TNT, creepers, etc.). |
+| `disable-damage` | `true` | Disables all player damage. |
+| `disable-hunger` | `true` | Prevents hunger loss. |
+| `disable-death-message` | `true` | Hides death messages in chat. |
+| `disable-creature-spawn` | `true` | Prevents natural monster and animal spawning. |
+| `clear-drops-on-death` | `true` | Clears dropped items on player death. |
 
-### Lobby Items, Void TP y Ciclo de Día/Noche
+### Lobby Items, Void TP & Day/Night Cycle
 
-| Sección | Claves principales | Descripción |
+| Section | Main Keys | Description |
 | :--- | :--- | :--- |
-| `lobby-items` | `enable`, `join-server`, `respawn`, `join-world`, `use-spawn-radius`, `world` | Entrega los ítems de `items.yml` al entrar, reaparecer o cambiar de mundo (`world: [lobby]`). |
-| `void-tp` | `enable`, `level`, `world` | Teletransporta al jugador al spawn cuando su coordenada `Y` cae por debajo de `level` (`0`). |
-| `always-day` | `enable`, `world` | Mantiene el mundo siempre de día (`enable: true`). |
-| `always-night` | `enable`, `world` | Mantiene el mundo siempre de noche (`enable: false`). |
+| `lobby-items` | `enable`, `join-server`, `respawn`, `join-world`, `use-spawn-radius`, `world` | Gives items from `items.yml` on join, respawn, or world change (`world: [lobby]`). |
+| `void-tp` | `enable`, `level`, `world` | Teleports players back to spawn when their `Y` coordinate drops below `level` (`0`). |
+| `always-day` | `enable`, `world` | Keeps the world permanently daytime (`enable: true`). |
+| `always-night` | `enable`, `world` | Keeps the world permanently nighttime (`enable: false`). |
 
-:::caution[Ciclo de día y noche]
-No actives `always-day` y `always-night` a la vez en el mismo mundo (`world`), ya que ambos ajustan la hora del mundo en conflicto.
+:::caution[Day/Night Cycle Conflict]
+Do not enable both `always-day` and `always-night` in the same `world`, as both will conflict when setting world time.
 :::
 
 ```yaml
@@ -167,17 +166,17 @@ always-night:
 
 ### Jump Pads (`jump-pads`)
 
-Impulsa a los jugadores al pisar una placa de presión configurada.
+Launches players when stepping on the configured pressure plate.
 
-| Clave | Valor por defecto | Descripción |
+| Key | Default | Description |
 | :--- | :--- | :--- |
-| `enable` | `true` | Activa los trampolines. |
-| `plate-block` | `'LIGHT_WEIGHTED_PRESSURE_PLATE'` | Material de la placa en **1.13 – 26.4**. |
-| `plate-block-old` | `'GOLD_PLATE'` | Material de la placa en **1.8 – 1.12.2**. |
-| `sound` | `'BLOCK_PISTON_EXTEND'` | Sonido al activarse en **1.9 – 26.4**. |
-| `sound-old` | `'PISTON_EXTEND'` | Sonido al activarse en **1.8**. |
-| `use-spawn-radius` | `false` | Limita el efecto al radio del spawn si es `true`. |
-| `world` | `['lobby', 'auth']` | Mundos donde funcionan los *jump-pads*. |
+| `enable` | `true` | Enables jump pads. |
+| `plate-block` | `'LIGHT_WEIGHTED_PRESSURE_PLATE'` | Plate material on **1.13 – 26.4**. |
+| `plate-block-old` | `'GOLD_PLATE'` | Plate material on **1.8 – 1.12.2**. |
+| `sound` | `'BLOCK_PISTON_EXTEND'` | Sound played on **1.9 – 26.4**. |
+| `sound-old` | `'PISTON_EXTEND'` | Sound played on **1.8**. |
+| `use-spawn-radius` | `false` | Restricts jump pads to the spawn radius when `true`. |
+| `world` | `['lobby', 'auth']` | Worlds where jump pads are active. |
 
 ```yaml
 jump-pads:
@@ -192,17 +191,17 @@ jump-pads:
   - 'auth'
 ```
 
-### Mensajes y efectos de bienvenida
+### Welcome Messages & Effects
 
-Se envían al jugador cuando entra al servidor:
+Sent to the player upon joining the server:
 
-| Sección | Claves | Valores válidos / notas |
+| Section | Keys | Valid Values / Notes |
 | :--- | :--- | :--- |
-| `join-boss-bar` | `enable`, `message`, `color`, `style`, `seconds` | Colores: `BLUE`, `GREEN`, `PINK`, `PURPLE`, `RED`, `WHITE`, `YELLOW`. Estilos: `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12`, `NOTCHED_20`, `PROGRESS`. |
-| `join-tab` | `enable`, `update`, `header`, `footer` | `update` en ticks (`1000`); usa `0` para desactivar la actualización periódica. |
-| `join-titles` | `enable`, `fade-in`, `stay`, `fade-out`, `title`, `sub-title` | Tiempos en ticks (`20`, `50`, `10`). Soporta `<player>`. |
-| `join-motd` | `enable`, `message` | Lista de líneas enviadas al chat al entrar. Soporta `<player>`. |
-| `join-action-bar` | `enable`, `seconds`, `message` | Mensaje sobre la barra de experiencia durante `seconds` segundos. |
+| `join-boss-bar` | `enable`, `message`, `color`, `style`, `seconds` | Colors: `BLUE`, `GREEN`, `PINK`, `PURPLE`, `RED`, `WHITE`, `YELLOW`. Styles: `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12`, `NOTCHED_20`, `PROGRESS`. |
+| `join-tab` | `enable`, `update`, `header`, `footer` | `update` in ticks (`1000`); set `0` to disable periodic updates. |
+| `join-titles` | `enable`, `fade-in`, `stay`, `fade-out`, `title`, `sub-title` | Timings in ticks (`20`, `50`, `10`). Supports `<player>`. |
+| `join-motd` | `enable`, `message` | List of chat lines sent on join. Supports `<player>`. |
+| `join-action-bar` | `enable`, `seconds`, `message` | Message displayed above the XP bar for `seconds` seconds. |
 
 ```yaml
 join-boss-bar:
@@ -253,14 +252,14 @@ join-action-bar:
   message: '&6Welcome to mundopixels!'
 ```
 
-### Seguridad y Tab-Complete
+### Security & Tab-Complete
 
 #### `commands-blacklist`
 
-Bloquea la ejecución de los comandos listados (como `/pl`, `/plugins`, `/ver`, `/about`, `/?`) salvo para `OP` o jugadores con el permiso `bypass` (`superlobby.admin`).
+Blocks execution of the listed commands (such as `/pl`, `/plugins`, `/ver`, `/about`, `/?`) except for `OP` or players with the `bypass` permission (`superlobby.admin`).
 
-:::caution[Comillas en YAML para `/?`]
-En YAML, el signo `?` tiene significado especial (clave compleja). Mantén el comando entre comillas simples como `/'?'` para evitar errores de parseo al recargar.
+:::caution[YAML Quotes for `/?`]
+In YAML, `?` has a special meaning (complex mapping key). Keep the command wrapped in single quotes as `/'?'` to avoid parsing errors on reload.
 :::
 
 ```yaml
@@ -304,12 +303,12 @@ commands-blacklist:
 
 #### `disable-tab-complete`
 
-Funciona en **modo lista blanca** (`whitelist`): cuando `enable: true`, los jugadores solo reciben sugerencias de autocompletado para los comandos incluidos en `whitelist`. Los `OP` y quienes posean el permiso `bypass` (`superlobby.staff`) ven todas las sugerencias.
+Works in **whitelist mode** (`whitelist`): when `enable: true`, players only receive tab-completion suggestions for the commands listed in `whitelist`. `OP`s and players with the `bypass` permission (`superlobby.staff`) see all suggestions.
 
-:::tip[Sin ProtocolLib en ninguna versión]
-El filtrado está implementado mediante [`CoreTabBlocker`](../../corelibbukkit/tab-complete/):
-- **1.13 – 26.4:** usa la API nativa (`PlayerCommandSendEvent`, `TabCompleteEvent` y `Player#updateCommands()`).
-- **1.8 – 1.12.2:** delega en `CoreLegacyTabBlocker` (interceptor Netty integrado en `ChannelDuplexHandler`), **sin requerir ProtocolLib**.
+:::tip[No ProtocolLib on any version]
+Filtering is powered by [`CoreTabBlocker`](../../corelibbukkit/tab-complete/):
+- **1.13 – 26.4:** uses native APIs (`PlayerCommandSendEvent`, `TabCompleteEvent`, and `Player#updateCommands()`).
+- **1.8 – 1.12.2:** delegates to `CoreLegacyTabBlocker` (built-in Netty `ChannelDuplexHandler` interceptor), **without requiring ProtocolLib**.
 :::
 
 ```yaml
@@ -329,9 +328,9 @@ disable-tab-complete:
 
 ## `items.yml`
 
-Nodos: `name`, `material` / `material-old`, `slot`, `skull`, `commands`, `delay` (-1 para
-desactivar), `lore`, `permission`, `enchant-glow`, `version-check` (requiere ViaVersion),
-`version-list` y `no-version-message`.
+Nodes: `name`, `material` / `material-old`, `slot`, `skull`, `commands`, `delay` (-1 to
+disable), `lore`, `permission`, `enchant-glow`, `version-check` (requires ViaVersion),
+`version-list`, and `no-version-message`.
 
 ```yaml
 #List of item.
@@ -365,105 +364,11 @@ profile:
 
 ## `menus.yml`
 
-Nodos del menú: `settings-name`, `settings-rows` (1–6), `settings-world` / `settings-worlds`,
-`settings-open-commands`, `settings-permission`, `settings-open-sound`, `settings-glass-enable`,
-`settings-glass-color` (0–15) e `items`.
-
-Nodos de cada ítem: `name`, `lore`, `material` / `material-old`, `slot`, `commands`,
-`permission`, `price` (requiere Vault), `keep-open`, `permission-to-view`, `skull`,
-`enchant-glow`, `version-check`, `version-list`, `no-version-message` y `no-permision-message`.
-
-```yaml
-menu:
-  settings-name: '&6&k.&r &5&lExample Menu &6&k.'
-  settings-rows: 5
-  settings-open-commands: menu
-  settings-permission: superlobby.menu.menu
-  settings-open-sound: NOTE_PLING
-  settings-glass-enable: true
-  settings-glass-color: 14
-  items:
-    gamemode:
-      name: '&6&l<3> &b&lGame modes &6&l<3>'
-      lore:
-      - '&b&m--------------------'
-      - '&7Modalities of game'
-      - '&7that we have available.'
-      - '&b&m--------------------'
-      - '&6Skull skin example with url'
-      material: 'PLAYER_HEAD'
-      material-old: 'SKULL_ITEM:3'
-      slot: 12
-      keep-open: true
-      skull: url:http://textures.minecraft.net/texture/e063a0ebb2d8010273b6c45b64e84d83b1e43e2ca5dfb2a6fd838c3f88827d
-      commands:
-      - 'open: game'
-    permission-view:
-      name: "&c&l\u2605 &a&lExample Permission to see &c&l\u2605"
-      lore:
-      - '&8> &7Great you can see it'
-      - '&8> &aYou have the necessary permissions.'
-      material: 'STONE'
-      slot: 32
-      commands:
-      - 'tell: You have the necessary permissions'
-      permission: superlobby.permission-view
-      permission-to-view: true
-game:
-  settings-name: '&6&k.&r &8&lGame modes &6&k.'
-  settings-rows: 6
-  settings-open-commands: game
-  settings-permission: superlobby.menu.game
-  settings-open-sound: NOTE_PLING
-  settings-glass-enable: true
-  settings-glass-color: 15
-  items:
-    survival:
-      name: '&6&l<3> &a&lSURVIVAL &6&l<3> &7(&60/20&7)'
-      lore:
-      - '&b&m--------------------------'
-      - '&8Version 1.12.2'
-      - '&8> &aClick to connect.'
-      - '&b&m--------------------------'
-      - '&6Example with version check'
-      material: 'GRASS'
-      version-check: true
-      version-list:
-      - 1.12.2
-      no-version-message: '&7[&9&l>&7] Only available in the versions <version>.'
-      slot: 12
-      commands:
-      - 'server: survival'
-      keep-open: true
-shop:
-  settings-name: '&6&k.&r &5&lShop &6&k.'
-  settings-rows: 3
-  settings-open-commands: shop
-  settings-permission: superlobby.menu.shop
-  settings-open-sound: NOTE_PLING
-  settings-glass-enable: true
-  settings-glass-color: 15
-  items:
-    diamond:
-      name: '&b&LDiamonds &6(&7Price: &f<price>&6)'
-      lore:
-      - '&a-----------------------'
-      - '&a- &7Buy 10 Diamonds'
-      - '&a- &7Click to buy'
-      - '&a-----------------------'
-      material: 'DIAMOND'
-      slot: 12
-      commands:
-      - 'give: DIAMOND 10'
-      - 'tell: &7Your reward &610 &bdiamonds'
-      - 'broadcast: &7The player &b<player> &7 buy &610 &bdiamonds.'
-      permission: superlobby.diamond
-      price: 40
-```
+See the full reference on the [GUI Menus (menus.yml)](../menus/) page.
 
 ## `board.yml`
 
-`settings-update-title` y `update` se expresan en **ticks**. Se admiten como máximo 15 líneas.
+`settings-update-title` and `update` are measured in **ticks**. Up to 15 lines are supported.
 
 ```yaml
 #To activate the Scoreboard.
@@ -482,7 +387,7 @@ settings-title:
 - '&7> &6&lperLob &7<'
 - '&7> &6&lrL &7<'
 - '&7> &7<'
-# ... (21 frames en total en el archivo por defecto)
+# ... (21 frames total in default file)
 
 board:
   line1:
@@ -519,14 +424,14 @@ board:
     - '&7Buy you rank in y&7_'
     - '&7uy you rank in yo&8_'
     - '&7y you rank in you&7_'
-    # ... (animación de 20 frames)
+    # ... (20-frame animation)
     update: 10
 ```
 
 ## `chat.yml`
 
 Variables: `{PLAYER_NAME}`, `{DISPLAY_NAME}`, `{WORLD}`, `{PREFIX}`, `{SUFFIX}`, `{MESSAGE}`.
-El formato se elige según el grupo principal del jugador en Vault.
+Format is selected based on the player's primary group in Vault.
 
 ```yaml
 chat-format:
@@ -539,7 +444,7 @@ chat-format:
 
 ## `announcer.yml`
 
-Los intervalos (`interval`) se expresan en **ticks**.
+Intervals (`interval`) are measured in **ticks**.
 
 ```yaml
 message:
@@ -604,7 +509,7 @@ actionbar:
 
 ## `firstjoin.yml`
 
-Todas las acciones están desactivadas por defecto.
+All actions are disabled by default.
 
 ```yaml
 broadcast:
@@ -657,7 +562,7 @@ commands:
 
 ## `infocommands.yml`
 
-Nodos: `command`, `permission` e `info` (líneas que se muestran). Requiere `info-commands: true`.
+Nodes: `command`, `permission`, and `info` (lines displayed). Requires `info-commands: true`.
 
 ```yaml
 #List of information commands.
@@ -681,17 +586,17 @@ rules:
   - '&a&m------------------&r &6&lMUNDO&f&lPIXELS &a&m-------------------'
   - '&a- &7your server rules'
   - '&a&m---------------------------------------------------'
-# También incluye: youtubers, socialpages, rewards y help.
+# Also includes: youtubers, socialpages, rewards, and help.
 ```
 
 ## `customevents.yml`
 
-Nodos: `permission`, `join-message` / `quit-message` (`none` para no enviar nada),
-`join-firework` (`random` o un tipo, más la cantidad), `join-sound` / `join-sound-old`,
-`join-gamemode`, `join-comands` y `join-sound-global`.
+Nodes: `permission`, `join-message` / `quit-message` (`none` to suppress),
+`join-firework` (`random` or a type, plus count), `join-sound` / `join-sound-old`,
+`join-gamemode`, `join-comands`, and `join-sound-global`.
 
 :::caution
-El orden importa: **el grupo más arriba tiene mayor prioridad**. Requiere `custom-events: true`.
+Order matters: **higher groups in the file take priority**. Requires `custom-events: true`.
 :::
 
 ```yaml
